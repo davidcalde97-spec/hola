@@ -25,6 +25,12 @@
     --ij-ink: {{ ij_scheme.text_color.rgb }};
     --ij-image-blend: {% if settings.ij_blend_product_images %}multiply{% else %}normal{% endif %};
   }
+
+  /* Velocidad: theme.css usa "transition: all" en estos dos selectores; solo cambia la opacidad. */
+  .checkbox ~ label { transition: opacity .2s ease-in-out; }
+  @media screen and (pointer: fine) {
+    :where(.modal, .drawer, .popover, .header-search)::part(close-button) { transition: opacity .2s ease-in; }
+  }
 </style>
 {{ 'ij-rediseno.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'ij-rediseno.js' | asset_url }}" defer></script>
