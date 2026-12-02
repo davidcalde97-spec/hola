@@ -6,24 +6,14 @@
   assign ij_sub = settings.ij_subheading_font
   assign ij_sub_medium = ij_sub | font_modify: 'weight', '500'
   assign ij_text_semibold = settings.text_font | font_modify: 'weight', '600'
+  assign ij_heading_medium = settings.heading_font | font_modify: 'weight', '500'
   assign ij_scheme = settings.default_color_scheme.settings
 -%}
 <style>
-  {%- comment -%}
-    Velocidad: solo se descargan 3 archivos de fuente propios: texto 400 (css-variables), texto 600 y subtítulos 500.
-    Los pesos 500 y 700 del texto se dibujan con el archivo 600, y el 400 de subtítulos con el 500.
-  {%- endcomment -%}
-  {%- if ij_sub_medium -%}
-    {{ ij_sub_medium | font_face: font_display: 'swap' }}
-    @font-face { font-family: {{ ij_sub.family }}; font-weight: 400; font-style: normal; font-display: swap; src: url("{{ ij_sub_medium | font_url }}") format("woff2"); }
-  {%- else -%}
-    {{ ij_sub | font_face: font_display: 'swap' }}
-  {%- endif -%}
-  {%- if ij_text_semibold -%}
-    {{ ij_text_semibold | font_face: font_display: 'swap' }}
-    @font-face { font-family: {{ settings.text_font.family }}; font-weight: 500; font-style: normal; font-display: swap; src: url("{{ ij_text_semibold | font_url }}") format("woff2"); }
-    @font-face { font-family: {{ settings.text_font.family }}; font-weight: 700; font-style: normal; font-display: swap; src: url("{{ ij_text_semibold | font_url }}") format("woff2"); }
-  {%- endif -%}
+  {{ ij_sub | font_face: font_display: 'swap' }}
+  {%- if ij_sub_medium -%}{{ ij_sub_medium | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if ij_text_semibold -%}{{ ij_text_semibold | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if ij_heading_medium -%}{{ ij_heading_medium | font_face: font_display: 'swap' }}{%- endif -%}
 
   :root {
     --ij-subheading-font-family: {{ ij_sub.family }}, {{ ij_sub.fallback_families }};
