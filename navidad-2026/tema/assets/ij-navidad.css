@@ -1,0 +1,45 @@
+/* Imperial Jewelry · Navidad 2026. Estilos de la campaña; se cargan solo con la campaña activa. */
+:root{--ij-nav-cream:247 243 233;--ij-nav-gold:217 191 85}
+.ij-nav-eyebrow{display:flex;align-items:center;gap:.625rem}
+.ij-nav-eyebrow:before{content:"";flex:none;width:1.75rem;height:1px;background:rgb(var(--ij-nav-gold))}
+.ij-nav-hero .ij-split__heading{font-size:clamp(1.75rem,1.2rem + 2.6vw,3rem)}
+.ij-nav-hero .ij-split__actions .ij-button--outline{background:transparent;border:1px solid rgb(var(--ij-brand))}
+.shopify-section--ij-nav-videos,.shopify-section--ij-nav-ficha{margin-block-start:calc(var(--ij-section-gap)*1.6)}
+.ij-nav-videos__wrap{padding-block:1.75rem 2rem;background:rgb(var(--ij-nav-cream))}
+.ij-nav-videos__head{display:grid;gap:.375rem;margin-block-end:1.125rem}
+.ij-nav-videos__lead{margin:0;max-width:34rem;color:var(--ij-muted);line-height:1.45}
+.ij-nav-videos__track{display:grid;grid-auto-flow:column;grid-auto-columns:66%;gap:.9375rem;margin-inline:calc(-1*var(--container-gutter));padding-inline:var(--container-gutter);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--container-gutter);scrollbar-width:none}
+.ij-nav-videos__track::-webkit-scrollbar{display:none}
+.ij-nav-card{display:grid;gap:.75rem;align-content:start;min-width:0;scroll-snap-align:start}
+.ij-nav-card__media{position:relative;aspect-ratio:9 / 16;overflow:hidden;border-radius:.75rem;background:rgb(var(--ij-ink)/.08)}
+.ij-nav-card__media--wide{aspect-ratio:4 / 3}
+.ij-nav-card__media :is(img,video){position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.ij-nav-card__media video{opacity:0;transition:opacity .3s}
+.ij-nav-card.is-playing video{opacity:1}
+.ij-nav-card__toggle{position:absolute;inset-inline-end:.625rem;inset-block-end:.625rem;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:rgb(255 255 255/.92);color:rgb(var(--ij-brand));box-shadow:0 1px 6px rgb(0 0 0/.18)}
+.ij-nav-card__toggle svg{width:1rem;height:1rem;fill:currentColor}
+.ij-nav-card__toggle .ij-nav-icon-pause,.ij-nav-card.is-playing .ij-nav-icon-play{display:none}
+.ij-nav-card.is-playing .ij-nav-icon-pause{display:block}
+.ij-nav-card__info{display:grid;gap:.25rem}
+.ij-nav-card__title{margin:0;font-size:.9375rem;font-weight:600;line-height:1.3}
+.ij-nav-card__price{margin:0;font-size:.9375rem}
+.ij-nav-card__link{justify-self:start;margin-block-start:.25rem;font-size:.9375rem;font-weight:600;color:rgb(var(--ij-brand));text-decoration:underline;text-underline-offset:.2em}
+.ij-nav-band{margin-block:.875rem 0}
+.ij-nav-band__inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25rem .75rem;padding:.75rem 1rem;border-radius:var(--ij-radius);border:1px solid rgb(var(--ij-nav-gold)/.6);background:rgb(var(--ij-nav-cream));font-size:.9375rem;line-height:1.35;text-align:center}
+.ij-nav-band__inner strong{font-weight:600;color:rgb(var(--ij-brand))}
+.ij-nav-band__inner a{font-weight:600;color:rgb(var(--ij-brand));text-decoration:underline;text-underline-offset:.2em}
+.ij-nav-ficha{display:grid;gap:1.25rem;align-items:center;padding:1.5rem var(--container-gutter);background:rgb(var(--ij-nav-cream))}
+.ij-nav-ficha__media{width:100%;max-width:20rem;margin-inline:auto}
+.ij-nav-ficha__media--wide{max-width:34rem}
+.ij-nav-ficha__text{display:grid;gap:.625rem;justify-items:start}
+.ij-nav-ficha__title{margin:0;font-size:clamp(1.375rem,1.1rem + 1.2vw,2rem);line-height:1.15}
+.ij-nav-ficha__text p{margin:0;color:var(--ij-muted);line-height:1.5}
+@media screen and (min-width:700px){
+  .ij-nav-videos__wrap{padding-block:2.5rem 2.75rem}
+  .ij-nav-videos__track{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;max-width:52rem;margin-inline:auto;padding-inline:0;overflow:visible}
+  .ij-nav-videos__head{justify-items:center;text-align:center}
+  .ij-nav-eyebrow--center:after{content:"";flex:none;width:1.75rem;height:1px;background:rgb(var(--ij-nav-gold))}
+  .ij-nav-ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);padding-block:2.5rem}
+  .ij-nav-ficha__media{margin-inline:auto 0}
+}
+@media (prefers-reduced-motion:reduce){.ij-nav-card__media video{transition:none}}

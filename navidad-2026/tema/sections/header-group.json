@@ -1,0 +1,166 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "message_jQwGna": {
+          "type": "message",
+          "settings": {
+            "text": "Envío gratis desde $1,999"
+          }
+        },
+        "message_4TNdrK": {
+          "type": "message",
+          "settings": {
+            "text": "Usa el cupón <strong>IMPERIAL</strong> y obtén 10% en tu primera compra."
+          }
+        },
+        "message_yAfJxg": {
+          "type": "message",
+          "settings": {
+            "text": "Garantía de oro real"
+          }
+        }
+      },
+      "block_order": [
+        "message_jQwGna",
+        "message_yAfJxg",
+        "message_4TNdrK"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2b89e713-ac76-4b50-a8f4-bb1b882f2f0c",
+        "enable_sticky": false,
+        "autoplay": true,
+        "cycle_speed": 6,
+        "desktop_font_size": 12,
+        "mobile_font_size": 12
+      },
+      "disabled": true
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_xBg8Va": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Tienda",
+            "images_position": "right",
+            "image_1_heading": "",
+            "image_1_text": "",
+            "image_1_link": "",
+            "image_2_heading": "",
+            "image_2_text": "",
+            "image_2_link": ""
+          }
+        },
+        "ij_nav_navidad": {
+          "type": "nav_link",
+          "settings": {
+            "title": "Regalos de Navidad",
+            "link": "/collections/regalos-de-navidad",
+            "highlight": true
+          }
+        },
+        "ij_nav_1": {
+          "type": "nav_link",
+          "settings": {
+            "title": "Más vendidos",
+            "link": "/collections/all?sort_by=best-selling",
+            "highlight": false
+          }
+        },
+        "ij_nav_2": {
+          "type": "nav_link",
+          "settings": {
+            "title": "Novedades",
+            "link": "/collections/all?sort_by=created-descending",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "ij_nav_navidad",
+        "ij_nav_1",
+        "ij_nav_2",
+        "mega_menu_xBg8Va"
+      ],
+      "settings": {
+        "color_scheme": "scheme-845c1987-e02f-481a-a2f6-374bb7250aff",
+        "enable_sticky": true,
+        "hide_on_scroll": false,
+        "show_separation_border": true,
+        "reduce_padding": false,
+        "logo": "shopify://shop_images/Imperial_Jewelry_logo_transparente.png",
+        "logo_max_width": 160,
+        "logo_mobile_max_width": 105,
+        "menu": "onw",
+        "sidebar_menu": "onw-mobile",
+        "customer_account_menu": "customer-account-main-menu",
+        "menu_open_trigger": "hover",
+        "menu_text_font": "body",
+        "enable_search": true,
+        "sidebar_color_scheme": "scheme-845c1987-e02f-481a-a2f6-374bb7250aff",
+        "sidebar_text_font": "body",
+        "sidebar_show_dividers": true,
+        "sidebar_open_second_level_menus": false,
+        "layout": "logo_left_navigation_below",
+        "show_icons": true,
+        "show_country_selector": false,
+        "show_country_name": false,
+        "show_country_flag": true,
+        "show_locale_selector": false,
+        "transparent_header_text_color": "#2a3871",
+        "transparent_logo": "shopify://shop_images/Imperial_Jewelry_logo_transparente.png",
+        "ij_logo_trim_top": 24,
+        "ij_logo_trim_bottom": 27,
+        "ij_logo_trim_side": 7,
+        "ij_inline_menu_item": "Material",
+        "ij_search_as_field": true
+      }
+    },
+    "ij_announcement": {
+      "type": "ij-announcement",
+      "blocks": {
+        "ij_msg_1": {
+          "type": "message",
+          "settings": {
+            "text": "Envío gratis desde $1,999",
+            "show_on_mobile": false
+          }
+        },
+        "ij_msg_2": {
+          "type": "message",
+          "settings": {
+            "text": "Navidad: usa el cupón <strong>IMPERIAL</strong> y obtén 10% en tu primera compra",
+            "show_on_mobile": true
+          }
+        },
+        "ij_msg_3": {
+          "type": "message",
+          "settings": {
+            "text": "Garantía de oro real",
+            "show_on_mobile": false
+          }
+        }
+      },
+      "block_order": [
+        "ij_msg_1",
+        "ij_msg_2",
+        "ij_msg_3"
+      ],
+      "settings": {
+        "enable_sticky": true,
+        "background": "#2a3871",
+        "text_color": "#ffffff",
+        "highlight_color": "#d9bf55"
+      }
+    }
+  },
+  "order": [
+    "ij_announcement",
+    "announcement-bar",
+    "header"
+  ]
+}

@@ -1,0 +1,54 @@
+{%- comment -%}
+  Navidad 2026: carrusel "Regalos que brillan" con la colección Regalos de Navidad.
+  Usa las mismas tarjetas de producto del resto de la tienda (fotografía de fondo blanco, precio y existencia reales).
+{%- endcomment -%}
+{%- capture ij_navidad -%}{%- render 'ij-navidad-activa' -%}{%- endcapture -%}
+{%- liquid
+  assign gift_collection = section.settings.collection | default: collections['regalos-de-navidad']
+-%}
+{%- if ij_navidad contains 'si' and section.settings.show and gift_collection.products_count > 0 -%}
+  <style>
+    #shopify-section-{{ section.id }} { --ij-rail-per-row: 2.1; }
+    @media screen and (min-width: 700px) { #shopify-section-{{ section.id }} { --ij-rail-per-row: 3; } }
+    @media screen and (min-width: 1000px) { #shopify-section-{{ section.id }} { --ij-rail-per-row: 4; } }
+  </style>
+
+  <div class="ij-rail container">
+    <div class="ij-rail__header">
+      <h2 class="ij-rail__title">{{ section.settings.heading }}</h2>
+      <div class="ij-rail__controls">
+        <a href="{{ gift_collection.url }}" class="ij-rail__all link">{{ section.settings.view_all_label }}</a>
+        <button type="button" class="ij-rail__arrow" data-ij-rail-prev aria-controls="ij-rail-{{ section.id }}" disabled>
+          <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+          {%- render 'icon' with 'chevron-left', width: 9 -%}
+        </button>
+        <button type="button" class="ij-rail__arrow" data-ij-rail-next aria-controls="ij-rail-{{ section.id }}">
+          <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+          {%- render 'icon' with 'chevron-right', width: 9 -%}
+        </button>
+      </div>
+    </div>
+
+    <ij-rail id="ij-rail-{{ section.id }}" class="ij-rail__track scroll-area" data-limit="12" tabindex="0" aria-label="{{ section.settings.heading | escape }}">
+      {%- for product in gift_collection.products limit: 12 -%}
+        {%- if product.available -%}
+          {%- render 'product-card', product: product, position: forloop.index, stacked: false, quick_buy_context: section.id -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ij-rail>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Navidad · Regalos que brillan",
+  "class": "shopify-section--ij-rail",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show", "label": "Mostrar la selección de regalos", "default": true },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Regalos que brillan" },
+    { "type": "collection", "id": "collection", "label": "Colección", "info": "Vacío: colección Regalos de Navidad." },
+    { "type": "text", "id": "view_all_label", "label": "Texto del enlace", "default": "Ver todos los regalos" }
+  ]
+}
+{% endschema %}

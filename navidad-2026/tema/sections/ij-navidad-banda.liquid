@@ -1,0 +1,29 @@
+{%- comment -%}Navidad 2026: banda discreta en las páginas de colección.{%- endcomment -%}
+{%- capture ij_navidad -%}{%- render 'ij-navidad-activa' -%}{%- endcapture -%}
+{%- if ij_navidad contains 'si' and section.settings.show -%}
+  <div class="ij-nav-band container">
+    <p class="ij-nav-band__inner">
+      {%- if collection.handle == 'regalos-de-navidad' -%}
+        <strong>{{ section.settings.gift_text }}</strong>
+        <span>{{ section.settings.shipping_text }}</span>
+      {%- else -%}
+        <strong>{{ section.settings.text }}</strong>
+        <a href="/collections/regalos-de-navidad">{{ section.settings.link_label }}</a>
+      {%- endif -%}
+    </p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Navidad · Banda en colecciones",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show", "label": "Mostrar la banda navideña", "default": true },
+    { "type": "text", "id": "text", "label": "Texto", "default": "Esta Navidad, regala la joya que hay en ti." },
+    { "type": "text", "id": "link_label", "label": "Texto del enlace", "default": "Ver regalos de Navidad" },
+    { "type": "text", "id": "gift_text", "label": "Texto en la colección de regalos", "default": "Joyas elegidas para regalar esta Navidad." },
+    { "type": "text", "id": "shipping_text", "label": "Mensaje de envío", "default": "Envío gratis desde $1,999." }
+  ]
+}
+{% endschema %}
