@@ -4,7 +4,7 @@
 .ij-nav-eyebrow:before{content:"";flex:none;width:1.75rem;height:1px;background:rgb(var(--ij-nav-gold))}
 .ij-nav-hero .ij-split__heading{font-size:clamp(1.75rem,1.2rem + 2.6vw,3rem)}
 .ij-nav-hero .ij-split__actions .ij-button--outline{background:transparent;border:1px solid rgb(var(--ij-brand))}
-.shopify-section--ij-nav-videos,.shopify-section--ij-nav-ficha{margin-block-start:calc(var(--ij-section-gap)*1.6)}
+.shopify-section--ij-nav-videos,.shopify-section--ij-nav-ficha,.shopify-section--ij-nav-momentos{margin-block-start:calc(var(--ij-section-gap)*1.6)}
 .ij-nav-videos__wrap{padding-block:1.75rem 2rem;background:rgb(var(--ij-nav-cream))}
 .ij-nav-videos__head{display:grid;gap:.375rem;margin-block-end:1.125rem}
 .ij-nav-videos__lead{margin:0;max-width:34rem;color:var(--ij-muted);line-height:1.45}
@@ -30,6 +30,8 @@
 .ij-nav-band__inner strong{font-weight:600;color:rgb(var(--ij-brand))}
 .ij-nav-band__inner a{font-weight:600;color:rgb(var(--ij-brand));text-decoration:underline;text-underline-offset:.2em}
 .ij-nav-ficha{display:grid;gap:1.25rem;align-items:center;padding:1.5rem var(--container-gutter);background:rgb(var(--ij-nav-cream))}
+.ij-nav-momentos{display:grid;gap:1.25rem;align-items:center}
+.ij-nav-momentos__media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
 .ij-nav-ficha__media{width:100%;max-width:20rem;margin-inline:auto}
 .ij-nav-ficha__media--wide{max-width:34rem}
 .ij-nav-ficha__text{display:grid;gap:.625rem;justify-items:start}
@@ -42,5 +44,7 @@
   .ij-nav-eyebrow--center:after{content:"";flex:none;width:1.75rem;height:1px;background:rgb(var(--ij-nav-gold))}
   .ij-nav-ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);padding-block:2.5rem}
   .ij-nav-ficha__media{margin-inline:auto 0}
+  .ij-nav-momentos{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);max-width:64rem;margin-inline:auto}
+  .ij-nav-momentos__media{gap:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){.ij-nav-card__media video{transition:none}}
