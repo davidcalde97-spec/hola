@@ -32,7 +32,7 @@
     <ij-rail id="ij-rail-{{ section.id }}" class="ij-rail__track scroll-area" data-limit="12" tabindex="0" aria-label="{{ section.settings.heading | escape }}">
       {%- for product in gift_collection.products limit: 12 -%}
         {%- if product.available -%}
-          {%- render 'product-card', product: product, position: forloop.index, stacked: false, quick_buy_context: section.id -%}
+          {%- render 'product-card', product: product, position: 9, stacked: false, quick_buy_context: section.id -%}
         {%- endif -%}
       {%- endfor -%}
     </ij-rail>
