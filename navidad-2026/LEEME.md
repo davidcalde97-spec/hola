@@ -67,3 +67,11 @@ Vista previa: https://imperialjewelry.com.mx/?preview_theme_id=162272542906
 
 - Video de la gargantilla de corazón → enlazado a la Gargantilla Italiana 10K de Corazón Inflado y Bolas Tricolor (80617ML), en la galería y en su ficha.
 - Video del osito polar (16:9) → ficha del Anillo de Oro 10K con Corazón Rodinado (78304ML–78306ML). Archivos: `navidad-2026-video-78305-oso.mp4` y `-poster.jpg`.
+
+## Actualización v4 (bloque "Momentos")
+
+Copia sin publicar: **"Imperial Jewelry — Navidad 2026 (v4 momentos)"**, ID 162273427642.
+Vista previa: https://imperialjewelry.com.mx/?preview_theme_id=162273427642
+
+- Sección nueva `sections/ij-navidad-momentos.liquid` ("Navidad · Momentos") en la portada, después de los videos: las dos imágenes de ambiente (`navidad-2026-momento-paseo.jpg`, `navidad-2026-momento-regalo.jpg`) con texto y botón a Regalos de Navidad. Tiene casilla "Mostrar" y textos editables en el personalizador.
+- Archivos modificados: `layout/theme.liquid` (una línea), `assets/ij-navidad.css`.
