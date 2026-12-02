@@ -5,6 +5,22 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0">
 
+    {%- comment -%}
+      Velocidad: en la portada se precarga la fotografía del banner principal (LCP en celular).
+      La sección ij-split-banner deja una marca con su srcset; aquí se lee y se anuncia al navegador
+      desde el inicio del <head>, antes de los scripts de apps.
+    {%- endcomment -%}
+    {%- if template.name == 'index' -%}
+      {%- capture ij_layout_content -%}{{ content_for_layout }}{%- endcapture -%}
+      {%- assign ij_lcp_parts = ij_layout_content | split: '<!--IJLCP|' -%}
+      {%- if ij_lcp_parts.size > 1 -%}
+        {%- assign ij_lcp_srcset = ij_lcp_parts[1] | split: '|IJLCP-->' | first -%}
+        {%- if ij_lcp_srcset != blank -%}
+          <link rel="preload" as="image" fetchpriority="high" media="(max-width: 699px)" imagesrcset="{{ ij_lcp_srcset }}" imagesizes="100vw">
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+
     <title>
       {% if page_title == blank -%}
         {{- shop.name -}}
@@ -107,7 +123,11 @@
     {%- endif -%}
 
     <main id="main" class="anchor">
-      {{ content_for_layout }}
+      {%- if template.name == 'index' -%}
+        {{ ij_layout_content }}
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif -%}
 
       {%- comment -%}
         IMPLEMENTATION NOTE: For best semantics, having the footer group outside the main would be slightly better, but

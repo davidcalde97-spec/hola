@@ -17,6 +17,11 @@
   endif
 -%}
 
+{%- comment -%}Velocidad: un solo srcset para celular, compartido con la precarga del <head> (layout/theme.liquid).{%- endcomment -%}
+{%- if image != blank -%}
+  {%- capture ij_mobile_srcset -%}{{ mobile_image | image_url: width: 500 }} 500w, {{ mobile_image | image_url: width: 640 }} 640w, {{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1000 }} 1000w, {{ mobile_image | image_url: width: 1200 }} 1200w{%- endcapture -%}
+{%- endif -%}
+
 <style>
   #shopify-section-{{ section.id }} {
     --ij-split-panel: {{ section.settings.panel_background.rgb }};
@@ -38,7 +43,7 @@
       <picture>
         <source
           media="(max-width: 699px)"
-          srcset="{{ mobile_image | image_url: width: 500 }} 500w, {{ mobile_image | image_url: width: 800 }} 800w, {{ mobile_image | image_url: width: 1200 }} 1200w"
+          srcset="{{ ij_mobile_srcset }}"
           sizes="100vw"
           width="{{ mobile_image.width }}"
           height="{{ mobile_image.height }}"
@@ -49,6 +54,9 @@
           | image_tag: loading: loading, fetchpriority: fetch_priority, sizes: '(max-width: 699px) 100vw, 50vw', widths: '600,800,1000,1200,1400,1600,2000,2400', class: 'ij-split__image'
         -}}
       </picture>
+      {%- if fetch_priority == 'high' and template.name == 'index' -%}
+        <!--IJLCP|{{ ij_mobile_srcset }}|IJLCP-->
+      {%- endif -%}
     {%- else -%}
       {{- 'hero-apparel-1' | placeholder_svg_tag: 'ij-split__image ij-split__image--placeholder' -}}
     {%- endif -%}
