@@ -7,6 +7,7 @@
   {%- liquid
     assign chain = all_products['cadena-de-oro-10k-barbada-hueca-5-1mm']
     assign ring = all_products['anillo-de-compromiso-de-oro-10k-con-piedras-zirconia']
+    assign heart = all_products['gargantilla-italiana-10k-de-corazon-inflado-y-bolas-tricolor']
     assign hoop = all_products['arete-arracada-con-diamantado-estilo-panal-de-oro-10k-15-mm-78231ml']
   -%}
   <div class="ij-nav-videos__wrap">
@@ -55,14 +56,16 @@
           </article>
         {%- endif -%}
 
-        <article class="ij-nav-card" data-ij-nav-video>
-          {%- render 'ij-navidad-video', file: 'navidad-2026-video-corazon', alt: 'Gargantilla de corazón de oro en un paisaje nevado' -%}
-          <div class="ij-nav-card__info">
-            <h3 class="ij-nav-card__title">Gargantillas de corazón y bolas tricolor</h3>
-            <p class="ij-nav-card__price">En oro 10K y 14K</p>
-            <a href="{{ routes.search_url }}?q=coraz%C3%B3n+inflado&type=product" class="ij-nav-card__link">Ver las gargantillas</a>
-          </div>
-        </article>
+        {%- if heart != blank and heart.available -%}
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', file: 'navidad-2026-video-corazon', alt: 'Gargantilla de corazón de oro 10K en un paisaje nevado' -%}
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ heart.title }}</h3>
+              <p class="ij-nav-card__price">{% if heart.price_varies %}Desde {% endif %}{{ heart.price_min | money }}</p>
+              <a href="{{ heart.url }}" class="ij-nav-card__link">Ver la gargantilla</a>
+            </div>
+          </article>
+        {%- endif -%}
       </div>
     </div>
   </div>
