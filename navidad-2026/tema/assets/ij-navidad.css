@@ -13,6 +13,7 @@
 .ij-nav-card{display:grid;gap:.75rem;align-content:start;min-width:0;scroll-snap-align:start}
 .ij-nav-card__media{display:block;position:relative;aspect-ratio:9 / 16;overflow:hidden;border-radius:.75rem;background:rgb(var(--ij-ink)/.08)}
 .ij-nav-card__media--wide{aspect-ratio:4 / 3}
+.ij-nav-card__media--pano{aspect-ratio:16 / 9}
 .ij-nav-card__media :is(img,video){position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
 .ij-nav-card__media video{opacity:0;transition:opacity .3s}
 .ij-nav-card.is-playing video{opacity:1}

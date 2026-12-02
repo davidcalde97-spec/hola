@@ -1,6 +1,6 @@
 {%- comment -%}
   Tarjeta de video de la campaña de Navidad. El video se descarga hasta que se va a reproducir.
-  Acepta: file (nombre base del archivo en Archivos, sin extensión), alt, wide (true para 4:3),
+  Acepta: file (nombre base del archivo en Archivos, sin extensión), alt, wide (true para 4:3), pano (true para 16:9),
   poster (opcional: nombre completo de la imagen de portada; si falta se usa file-poster.jpg).
 {%- endcomment -%}
 {%- liquid
@@ -10,8 +10,8 @@
   endif
   assign ij_video = file | append: '.mp4'
 -%}
-<div class="ij-nav-card__media {% if wide %}ij-nav-card__media--wide{% endif %}">
-  <img src="{{ ij_poster | file_img_url: '720x' }}" alt="{{ alt | escape }}" loading="lazy" {% if wide %}width="960" height="720"{% else %}width="720" height="1280"{% endif %}>
+<div class="ij-nav-card__media {% if pano %}ij-nav-card__media--pano{% elsif wide %}ij-nav-card__media--wide{% endif %}">
+  <img src="{{ ij_poster | file_img_url: '720x' }}" alt="{{ alt | escape }}" loading="lazy" {% if pano %}width="1280" height="720"{% elsif wide %}width="960" height="720"{% else %}width="720" height="1280"{% endif %}>
   <video muted loop playsinline preload="none" data-src="{{ ij_video | file_url }}" aria-hidden="true" tabindex="-1"></video>
   <button type="button" class="ij-nav-card__toggle" data-ij-nav-toggle data-play="Reproducir video" data-pause="Pausar video" aria-label="Reproducir video">
     <svg class="ij-nav-icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>

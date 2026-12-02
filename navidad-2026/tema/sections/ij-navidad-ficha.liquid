@@ -7,6 +7,7 @@
   assign creative = ''
   assign creative_alt = product.title
   assign creative_wide = false
+  assign creative_pano = false
   assign creative_photo = ''
   assign creative_poster = ''
   case product.handle
@@ -23,6 +24,10 @@
     when 'anillo-de-compromiso-de-oro-10k-con-piedras-zirconia'
       assign creative = 'navidad-2026-video-78309-santas'
       assign creative_poster = 'navidad-2026-foto-78309-santas.jpg'
+    when 'anillo-de-oro-14k-con-corazon-rodinado'
+      assign creative = 'navidad-2026-video-78305-oso'
+      assign creative_wide = true
+      assign creative_pano = true
     when 'gargantilla-italiana-10k-de-corazon-inflado-y-bolas-tricolor'
       assign creative = 'navidad-2026-video-corazon'
     when 'anillo-de-plata-esterlina-925-con-zirconia-para-dama'
@@ -41,7 +46,7 @@
       </div>
     {%- else -%}
       <div class="ij-nav-ficha__media {% if creative_wide %}ij-nav-ficha__media--wide{% endif %} ij-nav-card" data-ij-nav-video>
-        {%- render 'ij-navidad-video', file: creative, alt: creative_alt, wide: creative_wide, poster: creative_poster -%}
+        {%- render 'ij-navidad-video', file: creative, alt: creative_alt, wide: creative_wide, pano: creative_pano, poster: creative_poster -%}
       </div>
     {%- endif -%}
 
