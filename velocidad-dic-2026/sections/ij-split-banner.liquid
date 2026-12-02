@@ -1,0 +1,272 @@
+{%- comment -%}
+  Rediseño Imperial Jewelry: banner dividido (texto + fotografía).
+  Se usa como banner principal de la portada y como bloque promocional.
+  El primer botón lleva a la colección elegida; todo el contenido se edita desde el personalizador.
+{%- endcomment -%}
+{%- liquid
+  assign image = section.settings.image
+  assign mobile_image = section.settings.mobile_image | default: image
+  assign button_1_link = section.settings.button_1_link | default: section.settings.collection.url
+  assign heading_tag = section.settings.heading_tag
+
+  assign fetch_priority = 'auto'
+  assign loading = 'lazy'
+  if section.index <= 2
+    assign fetch_priority = 'high'
+    assign loading = 'eager'
+  endif
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --ij-split-panel: {{ section.settings.panel_background.rgb }};
+    --ij-split-text: {{ section.settings.text_color.rgb }};
+    --ij-split-eyebrow: {{ section.settings.eyebrow_color.rgb }};
+    --ij-split-mobile-ratio: {{ section.settings.mobile_ratio }};
+    {%- if image != blank -%}
+      --ij-split-focal: {{ image.presentation.focal_point | default: 'center' }};
+    {%- endif -%}
+    {%- if mobile_image != blank -%}
+      --ij-split-focal-mobile: {{ mobile_image.presentation.focal_point | default: 'center' }};
+    {%- endif -%}
+  }
+</style>
+
+<div class="ij-split ij-split--{{ section.settings.size }} ij-split--image-{{ section.settings.image_position }} {% if section.settings.blend_image %}ij-split--blend{% endif %} {% if section.settings.full_width %}ij-split--bleed{% else %}container{% endif %}">
+  <div class="ij-split__media">
+    {%- if image != blank -%}
+      <picture>
+        <source
+          media="(max-width: 699px)"
+          srcset="{{ mobile_image | image_url: width: 500 }} 500w, {{ mobile_image | image_url: width: 800 }} 800w, {{ mobile_image | image_url: width: 1200 }} 1200w"
+          sizes="100vw"
+          width="{{ mobile_image.width }}"
+          height="{{ mobile_image.height }}"
+        >
+        {{-
+          image
+          | image_url: width: image.width
+          | image_tag: loading: loading, fetchpriority: fetch_priority, sizes: '(max-width: 699px) 100vw, 50vw', widths: '600,800,1000,1200,1400,1600,2000,2400', class: 'ij-split__image'
+        -}}
+      </picture>
+    {%- else -%}
+      {{- 'hero-apparel-1' | placeholder_svg_tag: 'ij-split__image ij-split__image--placeholder' -}}
+    {%- endif -%}
+
+    {%- if button_1_link != blank -%}
+      <a href="{{ button_1_link }}" class="ij-split__media-link" tabindex="-1" aria-hidden="true"></a>
+    {%- endif -%}
+  </div>
+
+  <div class="ij-split__panel">
+    <div class="ij-split__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="ij-eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <{{ heading_tag }} class="ij-split__heading heading">{{ section.settings.heading }}</{{ heading_tag }}>
+      {%- endif -%}
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="ij-split__subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.text != blank -%}
+        <div class="ij-split__text prose">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
+        <div class="ij-split__actions">
+          {%- if section.settings.button_1_label != blank and button_1_link != blank -%}
+            <a href="{{ button_1_link }}" class="button ij-button ij-button--{{ section.settings.button_style }}">{{ section.settings.button_1_label }}</a>
+          {%- endif -%}
+
+          {%- if section.settings.button_2_label != blank and section.settings.button_2_link != blank -%}
+            <a href="{{ section.settings.button_2_link }}" class="button ij-button ij-button--{{ section.settings.button_style }}">{{ section.settings.button_2_label }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "IJ · Banner dividido",
+  "class": "shopify-section--ij-split",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Fotografía"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Fotografía",
+      "info": "Usa una fotografía real de tus joyas. Recomendado: 2400 × 2000 px."
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Fotografía para celular (opcional)",
+      "info": "Si se deja vacía se usa la misma fotografía."
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Posición de la fotografía en computadora",
+      "options": [
+        { "value": "right", "label": "Derecha" },
+        { "value": "left", "label": "Izquierda" }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "select",
+      "id": "mobile_ratio",
+      "label": "Proporción de la fotografía en celular",
+      "options": [
+        { "value": "1 / 1", "label": "Cuadrada" },
+        { "value": "4 / 5", "label": "Vertical 4:5" },
+        { "value": "4 / 3", "label": "Horizontal 4:3" }
+      ],
+      "default": "1 / 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "blend_image",
+      "label": "Fundir el fondo blanco de la fotografía con el fondo del texto",
+      "info": "Útil con fotografías de producto sobre fondo blanco.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Diseño"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Altura",
+      "options": [
+        { "value": "hero", "label": "Banner principal (alto)" },
+        { "value": "medium", "label": "Bloque promocional (medio)" }
+      ],
+      "default": "hero"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Ocupar todo el ancho de la pantalla",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "panel_background",
+      "label": "Fondo del texto",
+      "default": "#F5F4F1"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Color del texto",
+      "default": "#252832"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Color del antetítulo",
+      "default": "#2A3871"
+    },
+    {
+      "type": "header",
+      "content": "Texto"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Antetítulo",
+      "default": "Oro 10K y 14K · Plata .925"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Título",
+      "default": "Joyería que dura toda la vida"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Etiqueta del título",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "p", "label": "Párrafo" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subtítulo"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texto"
+    },
+    {
+      "type": "header",
+      "content": "Botones"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Colección mostrada",
+      "info": "El primer botón y la fotografía llevan a esta colección."
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "Texto del primer botón",
+      "default": "Ver la colección"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Enlace del primer botón (opcional)",
+      "info": "Solo si quieres un destino distinto a la colección mostrada."
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Texto del segundo botón"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Enlace del segundo botón"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Estilo de los botones",
+      "options": [
+        { "value": "brand", "label": "Azul de marca" },
+        { "value": "dark", "label": "Oscuro" },
+        { "value": "outline", "label": "Contorno" }
+      ],
+      "default": "brand"
+    }
+  ],
+  "presets": [
+    {
+      "name": "IJ · Banner dividido"
+    }
+  ]
+}
+{% endschema %}

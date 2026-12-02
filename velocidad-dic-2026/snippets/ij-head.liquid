@@ -1,0 +1,30 @@
+{%- comment -%}
+  Rediseño Imperial Jewelry: fuente de subtítulos, variables de marca, hoja de estilos y script propios.
+  Se carga desde layout/theme.liquid, después de theme.css.
+{%- endcomment -%}
+{%- liquid
+  assign ij_sub = settings.ij_subheading_font
+  assign ij_sub_medium = ij_sub | font_modify: 'weight', '500'
+  assign ij_text_semibold = settings.text_font | font_modify: 'weight', '600'
+  assign ij_heading_medium = settings.heading_font | font_modify: 'weight', '500'
+  assign ij_scheme = settings.default_color_scheme.settings
+-%}
+<style>
+  {{ ij_sub | font_face: font_display: 'swap' }}
+  {%- if ij_sub_medium -%}{{ ij_sub_medium | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if ij_text_semibold -%}{{ ij_text_semibold | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if ij_heading_medium -%}{{ ij_heading_medium | font_face: font_display: 'swap' }}{%- endif -%}
+
+  :root {
+    --ij-subheading-font-family: {{ ij_sub.family }}, {{ ij_sub.fallback_families }};
+    --ij-subheading-font-weight: {{ ij_sub.weight }};
+    --ij-accent: {{ settings.ij_accent_color.rgb }};
+    --ij-tile: {{ settings.ij_tile_background.rgb }};
+    --ij-brand: {{ ij_scheme.primary_button_background.rgb }};
+    --ij-on-brand: {{ ij_scheme.primary_button_text_color.rgb }};
+    --ij-ink: {{ ij_scheme.text_color.rgb }};
+    --ij-image-blend: {% if settings.ij_blend_product_images %}multiply{% else %}normal{% endif %};
+  }
+</style>
+{{ 'ij-rediseno.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ij-rediseno.js' | asset_url }}" defer></script>
