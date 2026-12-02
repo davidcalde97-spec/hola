@@ -118,7 +118,7 @@
 
     {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
     {%- render 'ij-head' -%}
-  <style>/* Chat Gorgias: que no tape "Finalizar compra" en el carrito */body:has(#cart-drawer[open]) #chat-button,body:has(#cart-drawer[open]) #chat-input,body:has(#cart-drawer[open]) #mount-floating-engagement-widget{display:none!important}{% if template.name == 'cart' %}#chat-button,#chat-input,#mount-floating-engagement-widget{display:none!important}{% endif %}{% if template.name == 'product' %}@media screen and (max-width:699px){#chat-button{bottom:84px!important}}{% endif %}body:has(facets-drawer[open]) #chat-button,body:has(header-sidebar[open]) #chat-button,body:has(facets-drawer[open]) #mount-floating-engagement-widget,body:has(header-sidebar[open]) #mount-floating-engagement-widget{display:none!important}</style></head>
+  </head>
 
   {% liquid
     assign features_class = ''
