@@ -6,18 +6,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0">
 
     {%- comment -%}
-      Velocidad: en la portada se precarga la fotografía del banner principal (LCP en celular).
-      La sección ij-split-banner deja una marca con su srcset; aquí se lee y se anuncia al navegador
-      desde el inicio del <head>, antes de los scripts de apps.
+      Velocidad: se precarga la imagen principal (LCP) de portada, producto y colección desde el inicio
+      del <head>, antes de los scripts de apps. En la portada, la sección ij-split-banner deja una marca
+      con su srcset de celular; en producto y colección se lee el srcset de la primera imagen de la
+      galería o de la primera tarjeta. Si no se encuentra la imagen, no se precarga nada.
     {%- endcomment -%}
-    {%- if template.name == 'index' -%}
+    {%- liquid
+      assign ij_capture_layout = false
+      if template.name == 'index' or template.name == 'product' or template.name == 'collection'
+        assign ij_capture_layout = true
+      endif
+    -%}
+    {%- if ij_capture_layout -%}
       {%- capture ij_layout_content -%}{{ content_for_layout }}{%- endcapture -%}
-      {%- assign ij_lcp_parts = ij_layout_content | split: '<!--IJLCP|' -%}
-      {%- if ij_lcp_parts.size > 1 -%}
-        {%- assign ij_lcp_srcset = ij_lcp_parts[1] | split: '|IJLCP-->' | first -%}
-        {%- if ij_lcp_srcset != blank -%}
-          <link rel="preload" as="image" fetchpriority="high" media="(max-width: 699px)" imagesrcset="{{ ij_lcp_srcset }}" imagesizes="100vw">
-        {%- endif -%}
+      {%- liquid
+        assign ij_lcp_srcset = ''
+        assign ij_lcp_sizes = '100vw'
+        assign ij_lcp_media = ''
+
+        if template.name == 'index'
+          assign ij_lcp_parts = ij_layout_content | split: '<!--IJLCP|'
+          if ij_lcp_parts.size > 1
+            assign ij_lcp_srcset = ij_lcp_parts[1] | split: '|IJLCP-->' | first
+            assign ij_lcp_media = '(max-width: 699px)'
+          endif
+        else
+          if template.name == 'product'
+            assign ij_lcp_parts = ij_layout_content | split: 'class="product-gallery__media'
+          else
+            assign ij_lcp_parts = ij_layout_content | split: 'class="product-card__media"'
+          endif
+
+          if ij_lcp_parts.size > 1
+            assign ij_lcp_tags = ij_lcp_parts[1] | slice: 0, 8000 | split: '<img '
+            if ij_lcp_tags.size > 1
+              assign ij_lcp_tag = ij_lcp_tags[1] | split: '>' | first
+              unless ij_lcp_tag contains 'loading="lazy"'
+                assign ij_lcp_attr = ij_lcp_tag | split: 'srcset="'
+                if ij_lcp_attr.size > 1
+                  assign ij_lcp_srcset = ij_lcp_attr[1] | split: '"' | first
+                endif
+                assign ij_lcp_attr = ij_lcp_tag | split: 'sizes="'
+                if ij_lcp_attr.size > 1
+                  assign ij_lcp_sizes = ij_lcp_attr[1] | split: '"' | first
+                endif
+              endunless
+            endif
+          endif
+        endif
+      -%}
+      {%- if ij_lcp_srcset != blank -%}
+        <link rel="preload" as="image" fetchpriority="high" {% if ij_lcp_media != blank %}media="{{ ij_lcp_media }}" {% endif %}imagesrcset="{{ ij_lcp_srcset }}" imagesizes="{{ ij_lcp_sizes }}">
       {%- endif -%}
     {%- endif -%}
 
@@ -123,7 +162,7 @@
     {%- endif -%}
 
     <main id="main" class="anchor">
-      {%- if template.name == 'index' -%}
+      {%- if ij_capture_layout -%}
         {{ ij_layout_content }}
       {%- else -%}
         {{ content_for_layout }}
