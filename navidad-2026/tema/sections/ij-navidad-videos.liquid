@@ -1,5 +1,5 @@
 {%- comment -%}
-  Navidad 2026: galería de videos de campaña. Cada tarjeta enlaza a la pieza que aparece en su video.
+  Navidad 2026: galería de videos e imágenes de campaña. Cada tarjeta enlaza a la pieza que aparece en su video.
   Los videos no se descargan hasta que la tarjeta entra en pantalla; se reproduce uno a la vez y sin sonido.
 {%- endcomment -%}
 {%- capture ij_navidad -%}{%- render 'ij-navidad-activa' -%}{%- endcapture -%}
@@ -7,6 +7,7 @@
   {%- liquid
     assign chain = all_products['cadena-de-oro-10k-barbada-hueca-5-1mm']
     assign ring = all_products['anillo-de-compromiso-de-oro-10k-con-piedras-zirconia']
+    assign hoop = all_products['arete-arracada-con-diamantado-estilo-panal-de-oro-10k-15-mm-78231ml']
   -%}
   <div class="ij-nav-videos__wrap">
     <div class="container">
@@ -21,7 +22,7 @@
       <div class="ij-nav-videos__track">
         {%- if chain != blank and chain.available -%}
           <article class="ij-nav-card" data-ij-nav-video>
-            {%- render 'ij-navidad-video', file: 'navidad-2026-video-86270-nieve', alt: 'Cadena barbada de oro 10K en un muñeco de nieve' -%}
+            {%- render 'ij-navidad-video', file: 'navidad-2026-video-86270-nieve', poster: 'navidad-2026-foto-86270-nieve.jpg', alt: 'Cadena barbada de oro 10K en un muñeco de nieve' -%}
             <div class="ij-nav-card__info">
               <h3 class="ij-nav-card__title">{{ chain.title }}</h3>
               <p class="ij-nav-card__price">{% if chain.price_varies %}Desde {% endif %}{{ chain.price_min | money }}</p>
@@ -32,11 +33,24 @@
 
         {%- if ring != blank and ring.available -%}
           <article class="ij-nav-card" data-ij-nav-video>
-            {%- render 'ij-navidad-video', file: 'navidad-2026-video-78309-santas', alt: 'Anillo de compromiso de oro 10K en su estuche' -%}
+            {%- render 'ij-navidad-video', file: 'navidad-2026-video-78309-santas', poster: 'navidad-2026-foto-78309-santas.jpg', alt: 'Anillo de compromiso de oro 10K en su estuche' -%}
             <div class="ij-nav-card__info">
               <h3 class="ij-nav-card__title">{{ ring.title }}</h3>
               <p class="ij-nav-card__price">{% if ring.price_varies %}Desde {% endif %}{{ ring.price_min | money }}</p>
               <a href="{{ ring.url }}" class="ij-nav-card__link">Ver el anillo</a>
+            </div>
+          </article>
+        {%- endif -%}
+
+        {%- if hoop != blank and hoop.available -%}
+          <article class="ij-nav-card">
+            <a href="{{ hoop.url }}" class="ij-nav-card__media" tabindex="-1" aria-hidden="true">
+              <img src="{{ 'navidad-2026-foto-78231-paris.jpg' | file_img_url: '720x' }}" alt="" loading="lazy" width="941" height="1672">
+            </a>
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ hoop.title }}</h3>
+              <p class="ij-nav-card__price">{% if hoop.price_varies %}Desde {% endif %}{{ hoop.price_min | money }}</p>
+              <a href="{{ hoop.url }}" class="ij-nav-card__link">Ver la arracada</a>
             </div>
           </article>
         {%- endif -%}

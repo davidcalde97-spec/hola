@@ -7,29 +7,39 @@
   assign creative = ''
   assign creative_alt = product.title
   assign creative_wide = false
+  assign creative_photo = ''
+  assign creative_poster = ''
   case product.handle
     when 'arracada-diamantada-bangle-de-oro-10k-estilo-panal-12-x-4mm'
       assign creative = 'foto'
+      assign creative_photo = 'navidad-2026-reno-79638-movil.jpg'
+      assign creative_wide = true
+    when 'arete-arracada-con-diamantado-estilo-panal-de-oro-10k-15-mm-78231ml'
+      assign creative = 'foto'
+      assign creative_photo = 'navidad-2026-foto-78231-paris.jpg'
     when 'cadena-de-oro-10k-barbada-hueca-5-1mm'
       assign creative = 'navidad-2026-video-86270-nieve'
+      assign creative_poster = 'navidad-2026-foto-86270-nieve.jpg'
     when 'anillo-de-compromiso-de-oro-10k-con-piedras-zirconia'
       assign creative = 'navidad-2026-video-78309-santas'
+      assign creative_poster = 'navidad-2026-foto-78309-santas.jpg'
     when 'anillo-de-plata-esterlina-925-con-zirconia-para-dama'
       assign creative = 'navidad-2026-video-an30-elfo'
+      assign creative_poster = 'navidad-2026-foto-an30-elfo.jpg'
       assign creative_wide = true
   endcase
 -%}
 {%- if ij_navidad contains 'si' and section.settings.show and creative != '' -%}
   <div class="ij-nav-ficha">
     {%- if creative == 'foto' -%}
-      <div class="ij-nav-ficha__media ij-nav-ficha__media--wide">
-        <div class="ij-nav-card__media ij-nav-card__media--wide">
-          <img src="{{ 'navidad-2026-reno-79638-movil.jpg' | file_img_url: '1000x' }}" alt="{{ creative_alt | escape }} en un paisaje navideño" loading="lazy" width="1254" height="941">
+      <div class="ij-nav-ficha__media {% if creative_wide %}ij-nav-ficha__media--wide{% endif %}">
+        <div class="ij-nav-card__media {% if creative_wide %}ij-nav-card__media--wide{% endif %}">
+          <img src="{{ creative_photo | file_img_url: '1000x' }}" alt="{{ creative_alt | escape }} en un paisaje navideño" loading="lazy" {% if creative_wide %}width="1254" height="941"{% else %}width="941" height="1672"{% endif %}>
         </div>
       </div>
     {%- else -%}
       <div class="ij-nav-ficha__media {% if creative_wide %}ij-nav-ficha__media--wide{% endif %} ij-nav-card" data-ij-nav-video>
-        {%- render 'ij-navidad-video', file: creative, alt: creative_alt, wide: creative_wide -%}
+        {%- render 'ij-navidad-video', file: creative, alt: creative_alt, wide: creative_wide, poster: creative_poster -%}
       </div>
     {%- endif -%}
 

@@ -1,9 +1,13 @@
 {%- comment -%}
   Tarjeta de video de la campaña de Navidad. El video se descarga hasta que se va a reproducir.
-  Acepta: file (nombre base del archivo en Archivos, sin extensión), alt, wide (true para 4:3).
+  Acepta: file (nombre base del archivo en Archivos, sin extensión), alt, wide (true para 4:3),
+  poster (opcional: nombre completo de la imagen de portada; si falta se usa file-poster.jpg).
 {%- endcomment -%}
 {%- liquid
   assign ij_poster = file | append: '-poster.jpg'
+  if poster != blank
+    assign ij_poster = poster
+  endif
   assign ij_video = file | append: '.mp4'
 -%}
 <div class="ij-nav-card__media {% if wide %}ij-nav-card__media--wide{% endif %}">
