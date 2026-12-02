@@ -46,3 +46,16 @@ Fuera del tema: colección **Regalos de Navidad** (`/collections/regalos-de-navi
    cambian en el personalizador (Encabezado).
 3. **Por partes:** cada sección "Navidad · …" tiene una casilla "Mostrar" en el personalizador.
 4. Al terminar la temporada: ocultar o borrar la colección Regalos de Navidad.
+
+## Actualización v2 (imágenes finales del paquete de creativos)
+
+El tema "Imperial Jewelry — Navidad 2026" ya está publicado, así que estos cambios viven en una copia sin publicar:
+**"Imperial Jewelry — Navidad 2026 (v2 París)"**, ID 162272379066.
+Vista previa: https://imperialjewelry.com.mx/?preview_theme_id=162272379066
+
+- Imagen de París → nueva tarjeta en "Piezas con espíritu navideño" y módulo en la ficha del Arete Arracada Panal de Oro 10K, 15 mm (78231ML).
+- Imágenes finales de 78309 (Santas), 86270 (muñeca de nieve) y AN-30 / 82201ML (elfo) → portada de sus videos en la galería y en sus fichas.
+- Archivos nuevos en Contenido → Archivos: `navidad-2026-foto-78231-paris.jpg`, `navidad-2026-foto-78309-santas.jpg`, `navidad-2026-foto-86270-nieve.jpg`, `navidad-2026-foto-an30-elfo.jpg`.
+- Archivos de tema modificados: `assets/ij-navidad.css`, `sections/ij-navidad-videos.liquid`, `sections/ij-navidad-ficha.liquid`, `snippets/ij-navidad-video.liquid`.
+
+Para aplicarlos a la tienda hay que publicar la copia v2.
