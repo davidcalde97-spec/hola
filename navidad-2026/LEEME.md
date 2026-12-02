@@ -75,3 +75,4 @@ Vista previa: https://imperialjewelry.com.mx/?preview_theme_id=162273427642
 
 - Sección nueva `sections/ij-navidad-momentos.liquid` ("Navidad · Momentos") en la portada, después de los videos: las dos imágenes de ambiente (`navidad-2026-momento-paseo.jpg`, `navidad-2026-momento-regalo.jpg`) con texto y botón a Regalos de Navidad. Tiene casilla "Mostrar" y textos editables en el personalizador.
 - Archivos modificados: `layout/theme.liquid` (una línea), `assets/ij-navidad.css`.
+- Video de la cadena plateada (`navidad-2026-video-cadena-santa.mp4`) → quinta tarjeta de la galería, sin producto ligado; enlaza a Regalos de Navidad.
