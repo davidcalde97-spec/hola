@@ -59,3 +59,11 @@ Vista previa: https://imperialjewelry.com.mx/?preview_theme_id=162272379066
 - Archivos de tema modificados: `assets/ij-navidad.css`, `sections/ij-navidad-videos.liquid`, `sections/ij-navidad-ficha.liquid`, `snippets/ij-navidad-video.liquid`.
 
 Para aplicarlos a la tienda hay que publicar la copia v2.
+
+## Actualización v3 (gargantilla de corazón y video del osito polar)
+
+Copia sin publicar: **"Imperial Jewelry — Navidad 2026 (v3 corazón)"**, ID 162272542906.
+Vista previa: https://imperialjewelry.com.mx/?preview_theme_id=162272542906
+
+- Video de la gargantilla de corazón → enlazado a la Gargantilla Italiana 10K de Corazón Inflado y Bolas Tricolor (80617ML), en la galería y en su ficha.
+- Video del osito polar (16:9) → ficha del Anillo de Oro 10K con Corazón Rodinado (78304ML–78306ML). Archivos: `navidad-2026-video-78305-oso.mp4` y `-poster.jpg`.
