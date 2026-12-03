@@ -25,7 +25,7 @@
       <div class="ij-nav-videos__track">
         {%- if chain != blank and chain.available -%}
           <article class="ij-nav-card" data-ij-nav-video>
-            {%- render 'ij-navidad-video', file: 'navidad-2026-video-86270-nieve', poster: 'navidad-2026-foto-86270-nieve.jpg', alt: 'Cadena barbada de oro 10K en un muñeco de nieve' -%}
+            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-86270-nieve', poster: 'navidad-2026-foto-86270-nieve.jpg', alt: 'Cadena barbada de oro 10K en un muñeco de nieve' -%}
             <div class="ij-nav-card__info">
               <h3 class="ij-nav-card__title">{{ chain.title }}</h3>
               <p class="ij-nav-card__price">{% if chain.price_varies %}Desde {% endif %}{{ chain.price_min | money }}</p>
@@ -36,7 +36,7 @@
 
         {%- if ring != blank and ring.available -%}
           <article class="ij-nav-card" data-ij-nav-video>
-            {%- render 'ij-navidad-video', file: 'navidad-2026-video-78309-santas', poster: 'navidad-2026-foto-78309-santas.jpg', alt: 'Anillo de compromiso de oro 10K en su estuche' -%}
+            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-78309-santas', poster: 'navidad-2026-foto-78309-santas.jpg', alt: 'Anillo de compromiso de oro 10K en su estuche' -%}
             <div class="ij-nav-card__info">
               <h3 class="ij-nav-card__title">{{ ring.title }}</h3>
               <p class="ij-nav-card__price">{% if ring.price_varies %}Desde {% endif %}{{ ring.price_min | money }}</p>
@@ -48,7 +48,7 @@
         {%- if hoop != blank and hoop.available -%}
           <article class="ij-nav-card">
             <a href="{{ hoop.url }}" class="ij-nav-card__media" tabindex="-1" aria-hidden="true">
-              <img src="{{ 'navidad-2026-foto-78231-paris.jpg' | file_img_url: '720x' }}" alt="" loading="lazy" width="941" height="1672">
+              <img src="{{ 'navidad-2026-foto-78231-paris.jpg' | file_img_url: '720x' }}" srcset="{{ 'navidad-2026-foto-78231-paris.jpg' | file_img_url: '360x' }} 360w, {{ 'navidad-2026-foto-78231-paris.jpg' | file_img_url: '540x' }} 540w, {{ 'navidad-2026-foto-78231-paris.jpg' | file_img_url: '720x' }} 720w" sizes="(min-resolution: 2.5dppx) 45vw, (max-width: 699px) 62vw, 240px" decoding="async" alt="" loading="lazy" width="941" height="1672">
             </a>
             <div class="ij-nav-card__info">
               <h3 class="ij-nav-card__title">{{ hoop.title }}</h3>
@@ -60,7 +60,7 @@
 
         {%- if heart != blank and heart.available -%}
           <article class="ij-nav-card" data-ij-nav-video>
-            {%- render 'ij-navidad-video', file: 'navidad-2026-video-corazon', alt: 'Gargantilla de corazón de oro 10K en un paisaje nevado' -%}
+            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-corazon', alt: 'Gargantilla de corazón de oro 10K en un paisaje nevado' -%}
             <div class="ij-nav-card__info">
               <h3 class="ij-nav-card__title">{{ heart.title }}</h3>
               <p class="ij-nav-card__price">{% if heart.price_varies %}Desde {% endif %}{{ heart.price_min | money }}</p>
@@ -70,7 +70,7 @@
         {%- endif -%}
         {%- if cross != blank and cross.available -%}
           <article class="ij-nav-card" data-ij-nav-video>
-            {%- render 'ij-navidad-video', file: 'navidad-2026-video-79035-reno', alt: 'Collar de cruz de oro 10K en su estuche junto a un reno' -%}
+            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-79035-reno', alt: 'Collar de cruz de oro 10K en su estuche junto a un reno' -%}
             <div class="ij-nav-card__info">
               <h3 class="ij-nav-card__title">{{ cross.title }}</h3>
               <p class="ij-nav-card__price">{% if cross.price_varies %}Desde {% endif %}{{ cross.price_min | money }}</p>
@@ -80,7 +80,7 @@
         {%- endif -%}
 
         <article class="ij-nav-card" data-ij-nav-video>
-          {%- render 'ij-navidad-video', file: 'navidad-2026-video-cadena-santa', alt: 'Cadena plateada entregada como regalo de Navidad' -%}
+          {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-cadena-santa', alt: 'Cadena plateada entregada como regalo de Navidad' -%}
           <div class="ij-nav-card__info">
             <h3 class="ij-nav-card__title">Un regalo que no se olvida</h3>
             <a href="/collections/regalos-de-navidad" class="ij-nav-card__link">Ver regalos de Navidad</a>
@@ -88,7 +88,7 @@
         </article>
         {%- if cafe != blank and cafe.available -%}
           <article class="ij-nav-card" data-ij-nav-video>
-            {%- render 'ij-navidad-video', file: 'navidad-2026-video-78296-cafe-vertical', alt: 'Cadena de oro 10K estilo grano de café en un muñeco de nieve' -%}
+            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-78296-cafe-vertical', alt: 'Cadena de oro 10K estilo grano de café en un muñeco de nieve' -%}
             <div class="ij-nav-card__info">
               <h3 class="ij-nav-card__title">{{ cafe.title }}</h3>
               <p class="ij-nav-card__price">{% if cafe.price_varies %}Desde {% endif %}{{ cafe.price_min | money }}</p>

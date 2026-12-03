@@ -15,22 +15,22 @@
 
     <div class="ij-nav-videos__track ij-nav-momentos__track">
       <article class="ij-nav-card" data-ij-nav-video>
-        {%- render 'ij-navidad-video', file: 'navidad-2026-video-79218-tren-vertical', alt: 'Mujer con gargantilla de corazones de oro viajando en un tren de lujo en Navidad' -%}
+        {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-79218-tren-vertical', alt: 'Mujer con gargantilla de corazones de oro viajando en un tren de lujo en Navidad' -%}
       </article>
       <article class="ij-nav-card" data-ij-nav-video>
-        {%- render 'ij-navidad-video', file: 'navidad-2026-video-cdmx-1', alt: 'Tranvía decorado con un moño azul en la Ciudad de México' -%}
+        {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-cdmx-1', alt: 'Tranvía decorado con un moño azul en la Ciudad de México' -%}
       </article>
       <article class="ij-nav-card" data-ij-nav-video>
-        {%- render 'ij-navidad-video', file: 'navidad-2026-video-cdmx-2', alt: 'Árbol de Navidad iluminado en la Ciudad de México' -%}
+        {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-cdmx-2', alt: 'Árbol de Navidad iluminado en la Ciudad de México' -%}
       </article>
       <article class="ij-nav-card">
         <div class="ij-nav-card__media">
-          <img src="{{ 'navidad-2026-momento-paseo.jpg' | file_img_url: '720x' }}" alt="Pareja paseando de noche con bolsas de regalo" loading="lazy" width="941" height="1672">
+          <img src="{{ 'navidad-2026-momento-paseo.jpg' | file_img_url: '720x' }}" srcset="{{ 'navidad-2026-momento-paseo.jpg' | file_img_url: '360x' }} 360w, {{ 'navidad-2026-momento-paseo.jpg' | file_img_url: '540x' }} 540w, {{ 'navidad-2026-momento-paseo.jpg' | file_img_url: '720x' }} 720w" sizes="(min-resolution: 2.5dppx) 45vw, (max-width: 699px) 62vw, 240px" decoding="async" alt="Pareja paseando de noche con bolsas de regalo" loading="lazy" width="941" height="1672">
         </div>
       </article>
       <article class="ij-nav-card">
         <div class="ij-nav-card__media">
-          <img src="{{ 'navidad-2026-momento-regalo.jpg' | file_img_url: '720x' }}" alt="Mujer abriendo un regalo de Navidad" loading="lazy" width="941" height="1672">
+          <img src="{{ 'navidad-2026-momento-regalo.jpg' | file_img_url: '720x' }}" srcset="{{ 'navidad-2026-momento-regalo.jpg' | file_img_url: '360x' }} 360w, {{ 'navidad-2026-momento-regalo.jpg' | file_img_url: '540x' }} 540w, {{ 'navidad-2026-momento-regalo.jpg' | file_img_url: '720x' }} 720w" sizes="(min-resolution: 2.5dppx) 45vw, (max-width: 699px) 62vw, 240px" decoding="async" alt="Mujer abriendo un regalo de Navidad" loading="lazy" width="941" height="1672">
         </div>
       </article>
     </div>
