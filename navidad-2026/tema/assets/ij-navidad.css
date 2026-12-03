@@ -45,6 +45,6 @@
   .ij-nav-eyebrow--center:after{content:"";flex:none;width:1.75rem;height:1px;background:rgb(var(--ij-nav-gold))}
   .ij-nav-ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);padding-block:2.5rem}
   .ij-nav-ficha__media{margin-inline:auto 0}
-  .ij-nav-momentos__track{grid-auto-columns:minmax(0,1fr);max-width:60rem;overflow:visible}
+  .ij-nav-momentos__track{grid-auto-columns:minmax(0,1fr);max-width:80rem;overflow:visible}
 }
 @media (prefers-reduced-motion:reduce){.ij-nav-card__media video{transition:none}}
