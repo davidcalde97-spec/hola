@@ -1762,4 +1762,7 @@ product-sticky-bar .button {
   .product-sticky-bar .ij-sticky-price compare-at-price { font-size: 0.75rem; }
   .ij-sticky-price__variant { font-size: 0.75rem; opacity: 0.7; }
   .product-sticky-bar buy-buttons { flex: 1 1 0; min-width: 0; }
+
+  /* Carrito en móvil: sin «Complétalo con», para que el resumen no tape los artículos */
+  .cart-drawer__complementary-products { display: none; }
 }
