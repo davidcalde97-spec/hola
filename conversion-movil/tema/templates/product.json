@@ -123,8 +123,8 @@
       },
       "block_order": [
         "title",
-        "ij_subtitle",
         "price",
+        "ij_subtitle",
         "payment_terms",
         "variant_picker",
         "inventory_UJXgfJ",
