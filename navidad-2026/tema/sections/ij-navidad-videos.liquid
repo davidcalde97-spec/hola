@@ -9,6 +9,7 @@
     assign ring = all_products['anillo-de-compromiso-de-oro-10k-con-piedras-zirconia']
     assign heart = all_products['gargantilla-italiana-10k-de-corazon-inflado-y-bolas-tricolor']
     assign cross = all_products['collar-de-cruz-de-tubo-y-cristo-rodinado-de-oro-de-10k']
+    assign cafe = all_products['cadena-de-oro-italiano-10k-estilo-grano-de-cafe-40-cm']
     assign hoop = all_products['arete-arracada-con-diamantado-estilo-panal-de-oro-10k-15-mm-78231ml']
   -%}
   <div class="ij-nav-videos__wrap">
@@ -29,6 +30,17 @@
               <h3 class="ij-nav-card__title">{{ chain.title }}</h3>
               <p class="ij-nav-card__price">{% if chain.price_varies %}Desde {% endif %}{{ chain.price_min | money }}</p>
               <a href="{{ chain.url }}" class="ij-nav-card__link">Ver la cadena</a>
+            </div>
+          </article>
+        {%- endif -%}
+
+        {%- if cafe != blank and cafe.available -%}
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', file: 'navidad-2026-video-78296-cafe-vertical', alt: 'Cadena de oro 10K estilo grano de café en un muñeco de nieve' -%}
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ cafe.title }}</h3>
+              <p class="ij-nav-card__price">{% if cafe.price_varies %}Desde {% endif %}{{ cafe.price_min | money }}</p>
+              <a href="{{ cafe.url }}" class="ij-nav-card__link">Ver la cadena</a>
             </div>
           </article>
         {%- endif -%}
