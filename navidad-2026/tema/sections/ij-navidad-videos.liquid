@@ -8,6 +8,7 @@
     assign chain = all_products['cadena-de-oro-10k-barbada-hueca-5-1mm']
     assign ring = all_products['anillo-de-compromiso-de-oro-10k-con-piedras-zirconia']
     assign heart = all_products['gargantilla-italiana-10k-de-corazon-inflado-y-bolas-tricolor']
+    assign cross = all_products['collar-de-cruz-de-tubo-y-cristo-rodinado-de-oro-de-10k']
     assign hoop = all_products['arete-arracada-con-diamantado-estilo-panal-de-oro-10k-15-mm-78231ml']
   -%}
   <div class="ij-nav-videos__wrap">
@@ -66,6 +67,17 @@
             </div>
           </article>
         {%- endif -%}
+        {%- if cross != blank and cross.available -%}
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', file: 'navidad-2026-video-79035-reno', alt: 'Collar de cruz de oro 10K en su estuche junto a un reno' -%}
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ cross.title }}</h3>
+              <p class="ij-nav-card__price">{% if cross.price_varies %}Desde {% endif %}{{ cross.price_min | money }}</p>
+              <a href="{{ cross.url }}" class="ij-nav-card__link">Ver el collar</a>
+            </div>
+          </article>
+        {%- endif -%}
+
         <article class="ij-nav-card" data-ij-nav-video>
           {%- render 'ij-navidad-video', file: 'navidad-2026-video-cadena-santa', alt: 'Cadena plateada entregada como regalo de Navidad' -%}
           <div class="ij-nav-card__info">
