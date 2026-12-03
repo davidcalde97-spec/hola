@@ -1739,3 +1739,27 @@ product-sticky-bar .button {
     min-height: 2.75rem;
   }
 }
+
+/* Conversión móvil 2: barra fija de compra con precio y variante */
+.ij-sticky-price { display: none; }
+@media screen and (max-width: 699px) {
+  .product-sticky-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    background: rgb(var(--background));
+    border-block-start: 1px solid rgb(0 0 0 / 0.1);
+    padding-block: 0.625rem calc(0.625rem + env(safe-area-inset-bottom, 0px));
+  }
+  .product-sticky-bar .ij-sticky-price {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .product-sticky-bar .ij-sticky-price .price-list { flex-wrap: wrap; column-gap: 0.4rem; row-gap: 0; }
+  .product-sticky-bar .ij-sticky-price compare-at-price { font-size: 0.75rem; }
+  .ij-sticky-price__variant { font-size: 0.75rem; opacity: 0.7; }
+  .product-sticky-bar buy-buttons { flex: 1 1 0; min-width: 0; }
+}

@@ -171,6 +171,17 @@
         </div>
       </div>
 
+      {%- comment -%}Conversión móvil: precio y variante elegida junto al botón de la barra fija.{%- endcomment -%}
+      {%- assign ij_sticky_variant = product.selected_or_first_available_variant -%}
+      {%- if ij_sticky_variant != null -%}
+        <div class="ij-sticky-price">
+          {%- render 'price-list', variant: ij_sticky_variant, hide_unit_price: true, context: 'card' -%}
+          {%- unless product.has_only_default_variant -%}
+            <span class="ij-sticky-price__variant">{{ ij_sticky_variant.title }}</span>
+          {%- endunless -%}
+        </div>
+      {%- endif -%}
+
       <buy-buttons class="buy-buttons" template="{{ product.template_suffix | escape }}" form="{{ product_form_id }}">
         {%- liquid
           assign button_disabled = false
