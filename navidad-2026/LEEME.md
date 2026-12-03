@@ -85,3 +85,4 @@ Vista previa: https://imperialjewelry.com.mx/?preview_theme_id=162302034106
 - Bloque "Navidad · Momentos": ahora son cuatro tarjetas (dos videos de la Ciudad de México y las dos imágenes de París), con título centrado y botón a Regalos de Navidad.
 - Video del tren (16:9) → ficha de la Gargantilla Italiana 10K de Tres Corazones Inflados y Aros (79218ML).
 - Pendiente: video del muñeco de nieve con cadena Valentino (4:3); falta saber a cuál de las cadenas Valentino corresponde.
+- Video del reno con estuche → Collar de Cruz de Tubo y Cristo Rodinado de Oro de 10K (79035ML), en la galería y en su ficha. La galería tiene seis tarjetas; en computadora se ven cinco y la sexta (cadena plateada) aparece al desplazar de lado.
