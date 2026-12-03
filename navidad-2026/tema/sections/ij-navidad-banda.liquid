@@ -15,7 +15,7 @@
       {%- assign ij_elf = all_products['anillo-de-plata-esterlina-925-con-zirconia-para-dama'] -%}
       {%- if ij_elf != blank and ij_elf.available -%}
         <a href="{{ ij_elf.url }}" class="ij-nav-band__photo">
-          <img src="{{ 'navidad-2026-foto-an30-elfo.jpg' | file_img_url: '1448x' }}" srcset="{{ 'navidad-2026-foto-an30-elfo.jpg' | file_img_url: '540x' }} 540w, {{ 'navidad-2026-foto-an30-elfo.jpg' | file_img_url: '828x' }} 828w, {{ 'navidad-2026-foto-an30-elfo.jpg' | file_img_url: '1448x' }} 1448w" sizes="(max-width: 699px) 100vw, 720px" alt="Anillo de plata junto a un duende navideño" width="1448" height="1086" loading="eager" decoding="async">
+          <img src="{{ 'navidad-2026-foto-an30-elfo.jpg' | file_img_url: '1448x' }}" srcset="{{ 'navidad-2026-foto-an30-elfo.jpg' | file_img_url: '540x' }} 540w, {{ 'navidad-2026-foto-an30-elfo.jpg' | file_img_url: '828x' }} 828w, {{ 'navidad-2026-foto-an30-elfo.jpg' | file_img_url: '1448x' }} 1448w" sizes="100vw" alt="Anillo de plata junto a un duende navideño" width="1448" height="1086" loading="eager" decoding="async">
           <span class="ij-nav-band__photo-label">{{ ij_elf.title }} · Ver el anillo</span>
         </a>
       {%- endif -%}

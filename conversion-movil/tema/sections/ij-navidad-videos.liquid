@@ -100,7 +100,7 @@
         {%- endif -%}
         {%- if elf != blank and elf.available -%}
           <article class="ij-nav-card" data-ij-nav-video>
-            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-an30-elfo-vertical', alt: 'Anillo de plata junto a un duende navideño' -%}
+            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-an30-elfo-reel', alt: 'Anillo de plata junto a un duende navideño' -%}
             <div class="ij-nav-card__info">
               <h3 class="ij-nav-card__title">{{ elf.title }}</h3>
               <p class="ij-nav-card__price">{% if elf.price_varies %}Desde {% endif %}{{ elf.price_min | money }}</p>
