@@ -361,7 +361,8 @@
         "icon_color": "",
         "text_color": "",
         "text_alignment": "center"
-      }
+      },
+      "disabled": true
     }
   },
   "order": [
