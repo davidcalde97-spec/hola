@@ -34,17 +34,6 @@
           </article>
         {%- endif -%}
 
-        {%- if cafe != blank and cafe.available -%}
-          <article class="ij-nav-card" data-ij-nav-video>
-            {%- render 'ij-navidad-video', file: 'navidad-2026-video-78296-cafe-vertical', alt: 'Cadena de oro 10K estilo grano de café en un muñeco de nieve' -%}
-            <div class="ij-nav-card__info">
-              <h3 class="ij-nav-card__title">{{ cafe.title }}</h3>
-              <p class="ij-nav-card__price">{% if cafe.price_varies %}Desde {% endif %}{{ cafe.price_min | money }}</p>
-              <a href="{{ cafe.url }}" class="ij-nav-card__link">Ver la cadena</a>
-            </div>
-          </article>
-        {%- endif -%}
-
         {%- if ring != blank and ring.available -%}
           <article class="ij-nav-card" data-ij-nav-video>
             {%- render 'ij-navidad-video', file: 'navidad-2026-video-78309-santas', poster: 'navidad-2026-foto-78309-santas.jpg', alt: 'Anillo de compromiso de oro 10K en su estuche' -%}
@@ -97,6 +86,16 @@
             <a href="/collections/regalos-de-navidad" class="ij-nav-card__link">Ver regalos de Navidad</a>
           </div>
         </article>
+        {%- if cafe != blank and cafe.available -%}
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', file: 'navidad-2026-video-78296-cafe-vertical', alt: 'Cadena de oro 10K estilo grano de café en un muñeco de nieve' -%}
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ cafe.title }}</h3>
+              <p class="ij-nav-card__price">{% if cafe.price_varies %}Desde {% endif %}{{ cafe.price_min | money }}</p>
+              <a href="{{ cafe.url }}" class="ij-nav-card__link">Ver la cadena</a>
+            </div>
+          </article>
+        {%- endif -%}
       </div>
     </div>
   </div>
