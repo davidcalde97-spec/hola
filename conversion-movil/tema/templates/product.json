@@ -235,10 +235,15 @@
         "text_alignment": "center"
       },
       "disabled": true
+    },
+    "ij_navidad_ficha": {
+      "type": "ij-navidad-ficha",
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "ij_navidad_ficha",
     "related-products",
     "text_with_icons_GnWR9Q"
   ]

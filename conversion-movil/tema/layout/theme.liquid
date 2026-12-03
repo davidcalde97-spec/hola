@@ -126,9 +126,7 @@
 
       {{ content_for_layout }}
 
-      {%- if ij_navidad contains 'si' and template.name == 'product' -%}
-        {%- section 'ij-navidad-ficha' -%}
-      {%- endif -%}
+      {%- comment -%}El módulo navideño de la ficha ahora vive en las plantillas de producto (justo debajo de la información de compra).{%- endcomment -%}
 
       {%- comment -%}
         IMPLEMENTATION NOTE: For best semantics, having the footer group outside the main would be slightly better, but
