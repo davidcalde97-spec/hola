@@ -67,6 +67,10 @@
         <span>${{ ij_shipping | money_without_currency }} MXN</span>
       {%- endif -%}
     </div>
+    <div class="ij-cart-summary__row ij-cart-summary__row--muted" data-ij-row="preparation">
+      <span>{{ 'cart.summary.preparation' | t }}</span>
+      <span>{{ 'cart.summary.preparation_time' | t }}</span>
+    </div>
     <div class="ij-cart-summary__row ij-cart-summary__row--muted" data-ij-row="delivery">
       <span>{{ 'cart.summary.estimated_delivery' | t }}</span>
       <span>{{ 'cart.summary.delivery_time' | t }}</span>

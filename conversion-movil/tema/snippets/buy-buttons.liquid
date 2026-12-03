@@ -119,9 +119,24 @@
 
         {%- comment -%}Imperial: aviso de envío bajo los botones, solo en la ficha de producto (no en quick buy){%- endcomment -%}
         {%- if request.page_type == 'product' and section.id contains '__main' -%}
-          <p class="ij-pdp-shipping-note">{{ 'product.general.shipping_note' | t }}</p>
+          {%- liquid
+            assign ij_ship_threshold = settings.cart_free_shipping_threshold | remove: ',' | remove: '$' | strip | times: 100 | round
+            if ij_ship_threshold <= 0
+              assign ij_ship_threshold = 199900
+            endif
+          -%}
+          <p class="ij-pdp-shipping-note">
+            {%- if product.price_min >= ij_ship_threshold -%}
+              <span class="ij-pdp-shipping-note__cost">{{ 'product.general.shipping_note_free' | t }}</span>
+            {%- else -%}
+              <span class="ij-pdp-shipping-note__cost">{{ 'product.general.shipping_note' | t }}</span>
+            {%- endif -%}
+            <span class="ij-pdp-shipping-note__time">{{ 'product.general.shipping_note_time' | t }}</span>
+          </p>
           <style>
             .ij-pdp-shipping-note{margin:-.25rem 0 0;font-size:13px;line-height:1.45;color:#2A3871;text-align:center}
+            .ij-pdp-shipping-note span{display:block}
+            .ij-pdp-shipping-note__time{margin-block-start:.25rem}
             @media screen and (min-width:700px){.ij-pdp-shipping-note{font-size:14px}}
           </style>
         {%- endif -%}

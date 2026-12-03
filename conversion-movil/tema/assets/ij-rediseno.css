@@ -1662,3 +1662,75 @@ product-sticky-bar .button {
 .ij-pdp-shipping-note {
   color: var(--ij-muted) !important;
 }
+
+/* ------------------------------------------------------------
+   Conversión móvil (dic 2026)
+   ------------------------------------------------------------ */
+
+/* Aviso de envío en la ficha: costo y plazos en renglones separados */
+.ij-pdp-shipping-note__cost {
+  font-weight: 600;
+}
+
+/* Filtros activos: toda la etiqueta quita el filtro, con área táctil suficiente */
+.removable-facet {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+.removable-facet facet-link a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.active-facets > facet-link a,
+.active-facets > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+@media screen and (max-width: 699px) {
+  /* iOS acerca la pantalla al tocar campos con letra menor a 16px: se evita en buscador, precio, cupón y boletín */
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Rango de precio: campos más altos para escribir con el dedo */
+  .facets-drawer .price-range .input-prefix {
+    min-height: 2.75rem;
+  }
+
+  /* Galería de la ficha: los puntos quedan en un solo renglón deslizable */
+  .product-gallery .page-dots {
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-inline: 1.25rem;
+  }
+
+  .product-gallery .page-dots::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-gallery .page-dots > button {
+    flex: none;
+  }
+
+  /* Guía de tallas: área táctil */
+  .variant-picker__option-info button {
+    min-height: 2.75rem;
+  }
+}

@@ -202,10 +202,26 @@
     });
   };
 
+  /* Conversión móvil: en la galería de la ficha, el punto activo se mantiene a la vista dentro del renglón deslizable */
+  const initDots = (dots) => {
+    const center = () => {
+      const current = dots.querySelector('[aria-current="true"]');
+      if (!current || dots.scrollWidth <= dots.clientWidth) return;
+      dots.scrollTo({ left: current.offsetLeft - dots.clientWidth / 2, behavior: 'smooth' });
+    };
+    new MutationObserver(center).observe(dots, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
+    center();
+  };
+
   const boot = () => {
     document.querySelectorAll('[data-ij-specs]:not([data-ij-ready])').forEach((specs) => {
       specs.setAttribute('data-ij-ready', '');
       initSpecs(specs);
+    });
+
+    document.querySelectorAll('.product-gallery .page-dots:not([data-ij-ready])').forEach((dots) => {
+      dots.setAttribute('data-ij-ready', '');
+      initDots(dots);
     });
 
     document.querySelectorAll('[data-ij-clamp]:not([data-ij-ready])').forEach((content) => {

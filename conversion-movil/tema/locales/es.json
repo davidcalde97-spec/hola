@@ -136,7 +136,9 @@
       },
       "percent_off_badge": "-{{ price }}%",
       "secure_checkout": "Compra 100% segura y protegida",
-      "shipping_note": "Envío estándar en México por $99. Gratis desde $1,999 después de descuentos. Entrega estimada en 3 a 5 días hábiles."
+      "shipping_note": "Envío estándar en México por $99. Gratis desde $1,999 después de descuentos.",
+      "shipping_note_free": "Esta pieza alcanza el envío estándar gratis (compras desde $1,999 después de descuentos).",
+      "shipping_note_time": "Preparamos tu pedido en 1 a 3 días hábiles. Una vez enviado, llega en 3 a 5 días hábiles (hasta 7 en zonas rurales)."
     },
     "gallery": {
       "close": "Cerrar galería",
@@ -436,7 +438,9 @@
       "tax_included": "IVA incluido",
       "standard_shipping": "Envío estándar",
       "free": "Gratis",
-      "estimated_delivery": "Entrega estimada",
+      "preparation": "Preparación del pedido",
+      "preparation_time": "1 a 3 días hábiles",
+      "estimated_delivery": "Entrega una vez enviado",
       "delivery_time": "3 a 5 días hábiles",
       "estimated_total": "Total estimado",
       "msi_note": "¿Quieres pagar a meses sin intereses? Al pagar, elige pago con tarjeta y escribe los datos de tu tarjeta de crédito. No aplica con Apple Pay."
