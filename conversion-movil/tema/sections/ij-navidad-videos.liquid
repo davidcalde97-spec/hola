@@ -10,6 +10,8 @@
     assign heart = all_products['gargantilla-italiana-10k-de-corazon-inflado-y-bolas-tricolor']
     assign cross = all_products['collar-de-cruz-de-tubo-y-cristo-rodinado-de-oro-de-10k']
     assign cafe = all_products['cadena-de-oro-italiano-10k-estilo-grano-de-cafe-40-cm']
+    assign bear = all_products['anillo-de-oro-14k-con-corazon-rodinado']
+    assign elf = all_products['anillo-de-plata-esterlina-925-con-zirconia-para-dama']
     assign hoop = all_products['arete-arracada-con-diamantado-estilo-panal-de-oro-10k-15-mm-78231ml']
   -%}
   <div class="ij-nav-videos__wrap">
@@ -86,6 +88,26 @@
             <a href="/collections/regalos-de-navidad" class="ij-nav-card__link">Ver regalos de Navidad</a>
           </div>
         </article>
+        {%- if bear != blank and bear.available -%}
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-78305-oso-vertical', alt: 'Anillo de oro 14K con corazón junto a un osito polar' -%}
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ bear.title }}</h3>
+              <p class="ij-nav-card__price">{% if bear.price_varies %}Desde {% endif %}{{ bear.price_min | money }}</p>
+              <a href="{{ bear.url }}" class="ij-nav-card__link">Ver el anillo</a>
+            </div>
+          </article>
+        {%- endif -%}
+        {%- if elf != blank and elf.available -%}
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-an30-elfo-vertical', alt: 'Anillo de plata .925 con zirconias junto a un duende navideño' -%}
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ elf.title }}</h3>
+              <p class="ij-nav-card__price">{% if elf.price_varies %}Desde {% endif %}{{ elf.price_min | money }}</p>
+              <a href="{{ elf.url }}" class="ij-nav-card__link">Ver el anillo</a>
+            </div>
+          </article>
+        {%- endif -%}
         {%- if cafe != blank and cafe.available -%}
           <article class="ij-nav-card" data-ij-nav-video>
             {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-78296-cafe-vertical', alt: 'Cadena de oro 10K estilo grano de café en un muñeco de nieve' -%}
