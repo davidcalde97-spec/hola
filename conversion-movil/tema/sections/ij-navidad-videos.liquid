@@ -90,7 +90,7 @@
         </article>
         {%- if bear != blank and bear.available -%}
           <article class="ij-nav-card" data-ij-nav-video>
-            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-78305-oso-vertical', alt: 'Anillo de oro 14K con corazón junto a un osito polar' -%}
+            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-78305-oso-vertical', alt: 'Anillo de oro con corazón junto a un osito polar' -%}
             <div class="ij-nav-card__info">
               <h3 class="ij-nav-card__title">{{ bear.title }}</h3>
               <p class="ij-nav-card__price">{% if bear.price_varies %}Desde {% endif %}{{ bear.price_min | money }}</p>
