@@ -76,3 +76,12 @@ Vista previa: https://imperialjewelry.com.mx/?preview_theme_id=162273427642
 - Sección nueva `sections/ij-navidad-momentos.liquid` ("Navidad · Momentos") en la portada, después de los videos: las dos imágenes de ambiente (`navidad-2026-momento-paseo.jpg`, `navidad-2026-momento-regalo.jpg`) con texto y botón a Regalos de Navidad. Tiene casilla "Mostrar" y textos editables en el personalizador.
 - Archivos modificados: `layout/theme.liquid` (una línea), `assets/ij-navidad.css`.
 - Video de la cadena plateada (`navidad-2026-video-cadena-santa.mp4`) → quinta tarjeta de la galería, sin producto ligado; enlaza a Regalos de Navidad.
+
+## Actualización v5 (videos de CDMX y del tren)
+
+Copia sin publicar: **"Imperial Jewelry — Navidad 2026 (v5 CDMX y tren)"**, ID 162302034106.
+Vista previa: https://imperialjewelry.com.mx/?preview_theme_id=162302034106
+
+- Bloque "Navidad · Momentos": ahora son cuatro tarjetas (dos videos de la Ciudad de México y las dos imágenes de París), con título centrado y botón a Regalos de Navidad.
+- Video del tren (16:9) → ficha de la Gargantilla Italiana 10K de Tres Corazones Inflados y Aros (79218ML).
+- Pendiente: video del muñeco de nieve con cadena Valentino (4:3); falta saber a cuál de las cadenas Valentino corresponde.
