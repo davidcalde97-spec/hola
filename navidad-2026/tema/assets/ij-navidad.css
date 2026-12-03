@@ -30,6 +30,7 @@
 .ij-nav-band__inner strong{font-weight:600;color:rgb(var(--ij-brand))}
 .ij-nav-band__inner a{font-weight:600;color:rgb(var(--ij-brand));text-decoration:underline;text-underline-offset:.2em}
 .ij-nav-ficha{display:grid;gap:1.25rem;align-items:center;padding:1.5rem var(--container-gutter);background:rgb(var(--ij-nav-cream))}
+.ij-nav-momentos__feature{max-width:60rem;margin:0 auto 1rem}
 .ij-nav-momentos__cta{margin:1.25rem 0 0;text-align:center}
 .ij-nav-ficha__media{width:100%;max-width:20rem;margin-inline:auto}
 .ij-nav-ficha__media--wide{max-width:34rem}

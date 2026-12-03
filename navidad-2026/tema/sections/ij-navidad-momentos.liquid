@@ -1,5 +1,5 @@
 {%- comment -%}
-  Navidad 2026: bloque editorial de ambiente (videos de la Ciudad de México e imágenes de campaña).
+  Navidad 2026: bloque editorial de ambiente (video del tren, videos de la Ciudad de México e imágenes de campaña).
   No va ligado a un producto; enlaza a la colección Regalos de Navidad.
 {%- endcomment -%}
 {%- capture ij_navidad -%}{%- render 'ij-navidad-activa' -%}{%- endcapture -%}
@@ -12,6 +12,10 @@
         <p class="ij-nav-videos__lead">{{ section.settings.text }}</p>
       {%- endif -%}
     </div>
+
+    <article class="ij-nav-card ij-nav-momentos__feature" data-ij-nav-video>
+      {%- render 'ij-navidad-video', file: 'navidad-2026-video-79218-tren', alt: 'Tren de lujo cruzando un paisaje nevado en Navidad', pano: true -%}
+    </article>
 
     <div class="ij-nav-videos__track ij-nav-momentos__track">
       <article class="ij-nav-card" data-ij-nav-video>
