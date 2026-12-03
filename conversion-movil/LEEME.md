@@ -27,3 +27,23 @@ No se tocaron precios, promociones, inventario, catálogo, URLs, políticas, ana
 ## Capturas
 
 Carpeta `capturas/`: antes (tema publicado) y después (copia de prueba), en móvil.
+
+## Segunda ronda (3 dic 2026) — aprobada por el dueño
+
+En la copia «Imperial Jewelry | Conversión móvil - prueba» (sin publicar), un commit por cambio:
+
+| Cambio | Archivos |
+|---|---|
+| Sin enlaces a Mercado Libre, Amazon, Coppel y Walmart en colecciones y fichas (la sección queda desactivada, no borrada) | `templates/collection.json`, `templates/product*.json` |
+| Precio justo debajo del título (queda en la primera pantalla del celular) | `templates/product*.json` |
+| Módulo navideño de la ficha debajo de la información de compra (antes hasta abajo) | `templates/product*.json`, `layout/theme.liquid` |
+| Barra fija de compra con precio y variante elegida en celular | `sections/main-product.liquid`, `assets/ij-rediseno.css` |
+| Carrito en celular sin «Complétalo con» | `assets/ij-rediseno.css` |
+
+Datos corregidos directamente en la tienda (no son del tema):
+
+- 79638ML: título «…Estilo Panal, 12 X 4mm», medida 12 x 4 mm, peso 1.3 g, filtro de diámetro 12 mm y descripción para buscadores.
+- 78296ML: descripción y textos de fotos solo 10K.
+- Página de preguntas frecuentes: «hasta 12 meses sin intereses».
+
+Capturas nuevas: `capturas/07` a `09`.
