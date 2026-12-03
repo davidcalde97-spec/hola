@@ -1,0 +1,116 @@
+{%- comment -%}
+  Navidad 2026: galería de videos e imágenes de campaña. Cada tarjeta enlaza a la pieza que aparece en su video.
+  Los videos no se descargan hasta que la tarjeta entra en pantalla; se reproduce uno a la vez y sin sonido.
+{%- endcomment -%}
+{%- capture ij_navidad -%}{%- render 'ij-navidad-activa' -%}{%- endcapture -%}
+{%- if ij_navidad contains 'si' and section.settings.show -%}
+  {%- liquid
+    assign chain = all_products['cadena-de-oro-10k-barbada-hueca-5-1mm']
+    assign ring = all_products['anillo-de-compromiso-de-oro-10k-con-piedras-zirconia']
+    assign heart = all_products['gargantilla-italiana-10k-de-corazon-inflado-y-bolas-tricolor']
+    assign cross = all_products['collar-de-cruz-de-tubo-y-cristo-rodinado-de-oro-de-10k']
+    assign cafe = all_products['cadena-de-oro-italiano-10k-estilo-grano-de-cafe-40-cm']
+    assign hoop = all_products['arete-arracada-con-diamantado-estilo-panal-de-oro-10k-15-mm-78231ml']
+  -%}
+  <div class="ij-nav-videos__wrap">
+    <div class="container">
+      <div class="ij-nav-videos__head">
+        <p class="ij-eyebrow ij-nav-eyebrow ij-nav-eyebrow--center">{{ section.settings.eyebrow }}</p>
+        <h2 class="ij-rail__title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="ij-nav-videos__lead">{{ section.settings.text }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="ij-nav-videos__track">
+        {%- if chain != blank and chain.available -%}
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', file: 'navidad-2026-video-86270-nieve', poster: 'navidad-2026-foto-86270-nieve.jpg', alt: 'Cadena barbada de oro 10K en un muñeco de nieve' -%}
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ chain.title }}</h3>
+              <p class="ij-nav-card__price">{% if chain.price_varies %}Desde {% endif %}{{ chain.price_min | money }}</p>
+              <a href="{{ chain.url }}" class="ij-nav-card__link">Ver la cadena</a>
+            </div>
+          </article>
+        {%- endif -%}
+
+        {%- if ring != blank and ring.available -%}
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', file: 'navidad-2026-video-78309-santas', poster: 'navidad-2026-foto-78309-santas.jpg', alt: 'Anillo de compromiso de oro 10K en su estuche' -%}
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ ring.title }}</h3>
+              <p class="ij-nav-card__price">{% if ring.price_varies %}Desde {% endif %}{{ ring.price_min | money }}</p>
+              <a href="{{ ring.url }}" class="ij-nav-card__link">Ver el anillo</a>
+            </div>
+          </article>
+        {%- endif -%}
+
+        {%- if hoop != blank and hoop.available -%}
+          <article class="ij-nav-card">
+            <a href="{{ hoop.url }}" class="ij-nav-card__media" tabindex="-1" aria-hidden="true">
+              <img src="{{ 'navidad-2026-foto-78231-paris.jpg' | file_img_url: '720x' }}" alt="" loading="lazy" width="941" height="1672">
+            </a>
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ hoop.title }}</h3>
+              <p class="ij-nav-card__price">{% if hoop.price_varies %}Desde {% endif %}{{ hoop.price_min | money }}</p>
+              <a href="{{ hoop.url }}" class="ij-nav-card__link">Ver la arracada</a>
+            </div>
+          </article>
+        {%- endif -%}
+
+        {%- if heart != blank and heart.available -%}
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', file: 'navidad-2026-video-corazon', alt: 'Gargantilla de corazón de oro 10K en un paisaje nevado' -%}
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ heart.title }}</h3>
+              <p class="ij-nav-card__price">{% if heart.price_varies %}Desde {% endif %}{{ heart.price_min | money }}</p>
+              <a href="{{ heart.url }}" class="ij-nav-card__link">Ver la gargantilla</a>
+            </div>
+          </article>
+        {%- endif -%}
+        {%- if cross != blank and cross.available -%}
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', file: 'navidad-2026-video-79035-reno', alt: 'Collar de cruz de oro 10K en su estuche junto a un reno' -%}
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ cross.title }}</h3>
+              <p class="ij-nav-card__price">{% if cross.price_varies %}Desde {% endif %}{{ cross.price_min | money }}</p>
+              <a href="{{ cross.url }}" class="ij-nav-card__link">Ver el collar</a>
+            </div>
+          </article>
+        {%- endif -%}
+
+        <article class="ij-nav-card" data-ij-nav-video>
+          {%- render 'ij-navidad-video', file: 'navidad-2026-video-cadena-santa', alt: 'Cadena plateada entregada como regalo de Navidad' -%}
+          <div class="ij-nav-card__info">
+            <h3 class="ij-nav-card__title">Un regalo que no se olvida</h3>
+            <a href="/collections/regalos-de-navidad" class="ij-nav-card__link">Ver regalos de Navidad</a>
+          </div>
+        </article>
+        {%- if cafe != blank and cafe.available -%}
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', file: 'navidad-2026-video-78296-cafe-vertical', alt: 'Cadena de oro 10K estilo grano de café en un muñeco de nieve' -%}
+            <div class="ij-nav-card__info">
+              <h3 class="ij-nav-card__title">{{ cafe.title }}</h3>
+              <p class="ij-nav-card__price">{% if cafe.price_varies %}Desde {% endif %}{{ cafe.price_min | money }}</p>
+              <a href="{{ cafe.url }}" class="ij-nav-card__link">Ver la cadena</a>
+            </div>
+          </article>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Navidad · Videos",
+  "class": "shopify-section--ij-nav-videos",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show", "label": "Mostrar los videos navideños", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "La joya que hay en ti" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Piezas con espíritu navideño" },
+    { "type": "text", "id": "text", "label": "Texto", "default": "Descubre las joyas de nuestra campaña y encuentra la que hará especial su Navidad." }
+  ]
+}
+{% endschema %}

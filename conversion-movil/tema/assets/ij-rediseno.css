@@ -1680,6 +1680,11 @@ product-sticky-bar .button {
   min-height: 2.5rem;
 }
 
+.removable-facet facet-link,
+.removable-facet facet-link a {
+  position: static;
+}
+
 .removable-facet facet-link a::after {
   content: "";
   position: absolute;

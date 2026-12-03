@@ -1,0 +1,57 @@
+{%- comment -%}
+  Navidad 2026: bloque editorial de ambiente (video del tren, videos de la Ciudad de México e imágenes de campaña).
+  No va ligado a un producto; enlaza a la colección Regalos de Navidad.
+{%- endcomment -%}
+{%- capture ij_navidad -%}{%- render 'ij-navidad-activa' -%}{%- endcapture -%}
+{%- if ij_navidad contains 'si' and section.settings.show -%}
+  <div class="container">
+    <div class="ij-nav-videos__head">
+      <p class="ij-eyebrow ij-nav-eyebrow ij-nav-eyebrow--center">{{ section.settings.eyebrow }}</p>
+      <h2 class="ij-rail__title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="ij-nav-videos__lead">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="ij-nav-videos__track ij-nav-momentos__track">
+      <article class="ij-nav-card" data-ij-nav-video>
+        {%- render 'ij-navidad-video', file: 'navidad-2026-video-79218-tren-vertical', alt: 'Mujer con gargantilla de corazones de oro viajando en un tren de lujo en Navidad' -%}
+      </article>
+      <article class="ij-nav-card" data-ij-nav-video>
+        {%- render 'ij-navidad-video', file: 'navidad-2026-video-cdmx-1', alt: 'Tranvía decorado con un moño azul en la Ciudad de México' -%}
+      </article>
+      <article class="ij-nav-card" data-ij-nav-video>
+        {%- render 'ij-navidad-video', file: 'navidad-2026-video-cdmx-2', alt: 'Árbol de Navidad iluminado en la Ciudad de México' -%}
+      </article>
+      <article class="ij-nav-card">
+        <div class="ij-nav-card__media">
+          <img src="{{ 'navidad-2026-momento-paseo.jpg' | file_img_url: '720x' }}" alt="Pareja paseando de noche con bolsas de regalo" loading="lazy" width="941" height="1672">
+        </div>
+      </article>
+      <article class="ij-nav-card">
+        <div class="ij-nav-card__media">
+          <img src="{{ 'navidad-2026-momento-regalo.jpg' | file_img_url: '720x' }}" alt="Mujer abriendo un regalo de Navidad" loading="lazy" width="941" height="1672">
+        </div>
+      </article>
+    </div>
+
+    <p class="ij-nav-momentos__cta">
+      <a href="/collections/regalos-de-navidad" class="button ij-button ij-button--brand">{{ section.settings.button_label }}</a>
+    </p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Navidad · Momentos",
+  "class": "shopify-section--ij-nav-momentos",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show", "label": "Mostrar el bloque de momentos", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Antetítulo", "default": "La joya que hay en ti" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "La ciudad se envuelve para regalo" },
+    { "type": "text", "id": "text", "label": "Texto", "default": "Sorprende a quien más quieres con una joya que se queda para siempre." },
+    { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "Ver regalos de Navidad" }
+  ]
+}
+{% endschema %}
