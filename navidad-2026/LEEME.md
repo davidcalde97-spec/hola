@@ -92,3 +92,13 @@ Copia sin publicar: **"Imperial Jewelry — Navidad 2026 (v6 grano de café)"**,
 
 - Video del muñeco de nieve → Cadena de Oro Italiano 10K, Estilo Grano de Café (78296ML): segunda tarjeta de "Piezas con espíritu navideño" (recorte vertical) y ficha del producto (4:3 completo).
 - Archivos nuevos: `navidad-2026-video-78296-cafe(.mp4, -poster.jpg)` y `navidad-2026-video-78296-cafe-vertical(.mp4, -poster.jpg)`.
+
+## Actualización v10 (arracada en snowboard, 78231)
+
+Copia sin publicar: **«Imperial Jewelry | Navidad arracada snowboard - prueba»**, ID 162351186106, creada a partir del tema publicado
+«Imperial Jewelry | Navidad duende vertical - prueba» (ID 162314387642). El tema publicado no se modificó.
+Vista previa: https://imperialjewelry.com.mx/?preview_theme_id=162351186106
+
+- En «Piezas con espíritu navideño», la tarjeta del Arete Arracada Panal de Oro 10K, 15 mm (78231ML) ahora muestra el video del snowboard en lugar de la foto de París.
+- Archivos nuevos en Contenido → Archivos: `navidad-2026-video-78231-snowboard.mp4` (sin audio, 1.6 MB) y `navidad-2026-video-78231-snowboard-poster.jpg`.
+- Archivo de tema modificado: `sections/ij-navidad-videos.liquid`. La foto de París sigue en la ficha del producto.

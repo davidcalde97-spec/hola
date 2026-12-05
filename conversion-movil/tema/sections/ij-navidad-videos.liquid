@@ -48,10 +48,8 @@
         {%- endif -%}
 
         {%- if hoop != blank and hoop.available -%}
-          <article class="ij-nav-card">
-            <a href="{{ hoop.url }}" class="ij-nav-card__media" tabindex="-1" aria-hidden="true">
-              <img src="{{ 'navidad-2026-foto-78231-paris.jpg' | file_img_url: '720x' }}" srcset="{{ 'navidad-2026-foto-78231-paris.jpg' | file_img_url: '360x' }} 360w, {{ 'navidad-2026-foto-78231-paris.jpg' | file_img_url: '540x' }} 540w, {{ 'navidad-2026-foto-78231-paris.jpg' | file_img_url: '720x' }} 720w" sizes="(min-resolution: 2.5dppx) 45vw, (max-width: 699px) 62vw, 240px" decoding="async" alt="" loading="lazy" width="941" height="1672">
-            </a>
+          <article class="ij-nav-card" data-ij-nav-video>
+            {%- render 'ij-navidad-video', card: true, file: 'navidad-2026-video-78231-snowboard', alt: 'Arracada diamantada de oro 10K sobre una tabla de snowboard en la nieve' -%}
             <div class="ij-nav-card__info">
               <h3 class="ij-nav-card__title">{{ hoop.title }}</h3>
               <p class="ij-nav-card__price">{% if hoop.price_varies %}Desde {% endif %}{{ hoop.price_min | money }}</p>
