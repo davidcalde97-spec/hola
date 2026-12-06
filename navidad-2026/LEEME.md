@@ -102,3 +102,9 @@ Vista previa: https://imperialjewelry.com.mx/?preview_theme_id=162351186106
 - En «Piezas con espíritu navideño», la tarjeta del Arete Arracada Panal de Oro 10K, 15 mm (78231ML) ahora muestra el video del snowboard en lugar de la foto de París.
 - Archivos nuevos en Contenido → Archivos: `navidad-2026-video-78231-snowboard.mp4` (sin audio, 1.6 MB) y `navidad-2026-video-78231-snowboard-poster.jpg`.
 - Archivo de tema modificado: `sections/ij-navidad-videos.liquid`. La foto de París sigue en la ficha del producto.
+
+## Actualización v11 (sin la sección «La ciudad se envuelve para regalo»)
+
+El tema «Imperial Jewelry | Navidad arracada snowboard - prueba» (ID 162351186106) ya es el tema publicado.
+- Se quitó de la portada la llamada a `ij-navidad-momentos` en `layout/theme.liquid`. El archivo de la sección y sus videos se conservan; para recuperarla basta volver a poner esa línea.
+- El cambio está guardado en el tema como versión pendiente; no se ve en la tienda hasta publicarlo.
