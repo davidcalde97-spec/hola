@@ -84,7 +84,7 @@ La foto principal es una vista en tres cuartos acostada; no sirve como frente ni
 - `index.html`: página única en español. Capítulos «El origen», «La fusión», «El molde», «El detalle» y cierre solo con el logotipo oficial de Diflor (sin nombre, datos ni SKU del anillo) y un solo botón «Conoce más» que lleva a diflor.com (por indicación tuya). Progreso discreto abajo. Botón «Movimiento reducido» (y respeta la preferencia del sistema): cambia la película por cinco imágenes fijas.
 - Carga progresiva: primero 1 de cada 16 cuadros y luego afina; en teléfono se queda en la mitad de los cuadros y con ahorro de datos en una cuarta parte.
 - En pantallas verticales el recorte sigue al anillo (tabla `foco` en la configuración `PELICULA` del HTML) y el texto del cierre baja a una hoja inferior.
-- `frames/`: 260 cuadros WebP 1280×720 (8.3 MB) de la película real, a 8 por segundo y sin el logotipo sobrepuesto (la página ya lo lleva). En escritorio el cierre va sobre una tarjeta marfil; en teléfono la escena sube para que el anillo quede sobre la hoja inferior.
+- `frames/`: 391 cuadros WebP 1280×720 (12 MB) de la película real, a 12 por segundo (la página funde cada cuadro con el siguiente para que el scroll se vea continuo) y sin el logotipo sobrepuesto (la página ya lo lleva). En escritorio el cierre va sobre una tarjeta marfil; en teléfono la escena sube para que el anillo quede sobre la hoja inferior.
 - `preview-privada.html`: la misma página en el formato de la vista previa privada (`herramientas/construir_preview.py`).
 - Para verla en local: `cd landing && python3 -m http.server 8000`.
 - No está publicada en ningún dominio ni enlazada desde la tienda. Lleva `noindex`.

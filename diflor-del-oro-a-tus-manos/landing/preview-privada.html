@@ -336,7 +336,7 @@ h1 .oro { color: var(--oro); }
 /* ====== Configuración de la película: es lo único que cambia al sustituir la animática ======
    Al tener el MP4 final: herramientas/extraer_fotogramas.sh genera los cuadros y dice qué valores poner aquí. */
 var PELICULA = {
-  total: 260,                 // número de cuadros en frames/
+  total: 391,                 // número de cuadros en frames/
   ruta: function (i) { return 'frames/f_' + String(i).padStart(4, '0') + '.webp'; },
   ancho: 1280, alto: 720,
   provisional: false,          // false cuando sean los cuadros de la película real
@@ -387,53 +387,58 @@ var PELICULA = {
     });
   }
 
-  // ---------- Carga progresiva: primero 1 de cada 16 cuadros, luego se afina ----------
-  function ordenDeCarga() {
+  // ---------- Carga progresiva: primero 1 de cada 16 cuadros de toda la película; después se afina
+  // empezando por la zona que se está viendo, para que el tramo en pantalla quede completo cuanto antes ----------
+  var nivel = [], pedido = [], enVuelo = 0, nivelMax = 4;
+  function prepararNiveles() {
     var lento = false;
     try { lento = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')); } catch (e) {}
-    var pequeno = Math.min(window.innerWidth, window.innerHeight) < 520;
-    var pasoFinal = lento ? 4 : (pequeno ? 2 : 1);   // en teléfono basta la mitad de los cuadros
-    var pasos = [16, 8, 4, 2, 1].filter(function (p) { return p >= pasoFinal; });
-    var visto = {}, tandas = [];
-    pasos.forEach(function (p) {
-      var tanda = [];
-      for (var i = 1; i <= PELICULA.total; i += p) if (!visto[i]) { visto[i] = 1; tanda.push(i); }
-      if (!visto[PELICULA.total]) { visto[PELICULA.total] = 1; tanda.push(PELICULA.total); }
-      tandas.push(tanda);
-    });
-    return tandas;
-  }
-  function cargarTanda(lista, alTerminar, alAvanzar) {
-    var pendientes = lista.length, cursor = 0, simultaneos = 6;
-    if (!pendientes) return alTerminar();
-    function siguiente() {
-      if (cursor >= lista.length) return;
-      var i = lista[cursor++];
-      var img = new Image();
-      img.decoding = 'async';
-      img.onload = img.onerror = function (ev) {
-        if (ev.type === 'load') { cuadros[i] = img; cargados++; dibujado = -1; pedirCuadro(); }
-        if (alAvanzar) alAvanzar(lista.length - pendientes + 1, lista.length);
-        if (--pendientes === 0) alTerminar(); else siguiente();
-      };
-      img.src = PELICULA.ruta(i);
+    nivelMax = lento ? 2 : 4;                         // con conexión lenta basta 1 de cada 4
+    for (var i = 1; i <= PELICULA.total; i++) {
+      var r = i - 1;
+      nivel[i] = r % 16 === 0 ? 0 : r % 8 === 0 ? 1 : r % 4 === 0 ? 2 : r % 2 === 0 ? 3 : 4;
     }
-    for (var k = 0; k < simultaneos; k++) siguiente();
+    nivel[PELICULA.total] = 0;
+  }
+  function siguienteCuadro() {
+    var c = Math.round(objetivo), mejor = 0, nota = Infinity;
+    for (var i = 1; i <= PELICULA.total; i++) {
+      if (pedido[i] || nivel[i] > nivelMax) continue;
+      var d = Math.abs(i - c);
+      var n = nivel[i] === 0 ? d / 1000 : (d <= 48 ? nivel[i] : 10 + nivel[i]) + d / 1000;
+      if (n < nota) { nota = n; mejor = i; }
+    }
+    return mejor;
+  }
+  var base = 0, baseHechos = 0;
+  function bombear() {
+    while (enVuelo < 6) {
+      var i = siguienteCuadro();
+      if (!i) return;
+      pedido[i] = 1; enVuelo++;
+      (function (i) {
+        var img = new Image();
+        img.decoding = 'async';
+        img.onload = img.onerror = function (ev) {
+          enVuelo--;
+          if (ev.type === 'load') { cuadros[i] = img; cargados++; pedirCuadro(); }
+          if (nivel[i] === 0 && !carga.classList.contains('lista')) {
+            baseHechos++;
+            cargaTexto.textContent = 'Preparando la película · ' + Math.round(baseHechos / base * 100) + ' %';
+            if (baseHechos >= base) carga.classList.add('lista');
+          }
+          bombear();
+        };
+        img.src = PELICULA.ruta(i);
+      })(i);
+    }
   }
   function iniciarPelicula() {
     if (iniciada) return;
     iniciada = true;
-    var tandas = ordenDeCarga(), n = 0;
-    (function seguir() {
-      if (n >= tandas.length) return;
-      var primera = n === 0;
-      cargarTanda(tandas[n++], function () {
-        if (primera) carga.classList.add('lista');
-        seguir();
-      }, primera ? function (hechos, total) {
-        cargaTexto.textContent = 'Preparando la película · ' + Math.round(hechos / total * 100) + ' %';
-      } : null);
-    })();
+    prepararNiveles();
+    for (var i = 1; i <= PELICULA.total; i++) if (nivel[i] === 0) base++;
+    bombear();
   }
 
   // ---------- Dibujo ----------
@@ -477,31 +482,44 @@ var PELICULA = {
       }
     }
   }
-  function listoMasCercano(i) {
-    for (var d = 0; d <= MARGEN; d++) {
-      if (listos[i - d]) return i - d;
-      if (listos[i + d]) return i + d;
-    }
-    return 0;
-  }
   var primerDibujo = false;
-  function dibujar() {
-    var i = Math.round(actual);
-    prepararCerca();
-    var n = puedeBitmap ? listoMasCercano(i) : 0;
-    var img = n ? listos[n] : null;
-    if (!img && (!puedeBitmap || !primerDibujo)) { img = masCercano(i); n = -1000 - i; }   // respaldo: solo al arrancar
-    if (!img) return false;
-    if (n === dibujado) return n === i;
+  var PASOS = 8;
+  function pinta(img, p) {
     var iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight;
     var cw = lienzo.width, ch = lienzo.height;
     var esc = Math.max(cw / iw, ch / ih);
     var w = iw * esc, h = ih * esc;
-    var p = (actual - 1) / (PELICULA.total - 1);
     var x = Math.min(0, Math.max(cw - w, cw / 2 - focoEn(p) * w));
     ctx.drawImage(img, x, (ch - h) / 2, w, h);
-    dibujado = n; primerDibujo = true;
-    return n === i || (n > 0 && !cuadros[i]);
+  }
+  // Entre un cuadro y el siguiente se funde uno sobre otro: el movimiento se ve continuo, no a saltos.
+  function dibujar() {
+    prepararCerca();
+    var p = (actual - 1) / (PELICULA.total - 1);
+    var f = Math.floor(actual), c = Math.ceil(actual), lo = 0, hi = 0, d;
+    if (puedeBitmap) for (d = 0; d <= MARGEN && !(lo && hi); d++) {
+      if (!lo && listos[f - d]) lo = f - d;
+      if (!hi && listos[c + d]) hi = c + d;
+    }
+    if (!lo && !hi) {
+      if (puedeBitmap && primerDibujo) return false;
+      var img = masCercano(Math.round(actual));           // respaldo: solo al arrancar o sin createImageBitmap
+      if (!img) return false;
+      var clave = 'r' + Math.round(actual);
+      if (clave !== dibujado) { pinta(img, p); dibujado = clave; primerDibujo = true; }
+      return !puedeBitmap;
+    }
+    if (!lo) lo = hi; if (!hi) hi = lo;
+    var t = hi > lo ? (actual - lo) / (hi - lo) : 0;
+    if (hi - lo > 8) { t = t < 0.5 ? 0 : 1; }            // cuadros aún muy separados: sin fundido
+    t = Math.round(t * PASOS) / PASOS;
+    var k = lo + '-' + hi + '-' + t;
+    if (k !== dibujado) {
+      if (t < 1) pinta(listos[lo], p);
+      if (t > 0) { ctx.globalAlpha = t; pinta(listos[hi], p); ctx.globalAlpha = 1; }
+      dibujado = k; primerDibujo = true;
+    }
+    return (lo === f || !cuadros[f]) && (hi === c || !cuadros[c]);
   }
   function ciclo() {
     var dif = objetivo - actual;
