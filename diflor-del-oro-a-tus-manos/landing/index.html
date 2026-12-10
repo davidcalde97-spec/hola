@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--ARTIFACT:INICIO-->
 <title>Del oro a tus manos</title>
-<meta name="claude:search" content="Prototipo privado de una landing de joyería para Diflor en español de México. Una película avanza con el scroll en cuatro capítulos (El origen, La fusión, El molde, El detalle) y cierra con el anillo de compromiso de oro 10K con zirconia, talla 7, SKU 78312ML, y el enlace a su ficha. Por ahora muestra una animática provisional; incluye progreso discreto y modo de movimiento reducido.">
+<meta name="claude:search" content="Prototipo privado de una landing de joyería para Diflor en español de México. Una película avanza con el scroll en cuatro capítulos (El origen, La fusión, El molde, El detalle) y cierra con el anillo de compromiso de oro 10K con zirconia, talla 7, SKU 78312ML, y el enlace a su ficha. Incluye progreso discreto y modo de movimiento reducido.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courgette&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Roboto:wght@400;500&display=swap">
@@ -130,6 +130,10 @@ a { color: inherit; }
 
 .cierre { top: calc(env(safe-area-inset-top, 0px) + 96px); }
 .cierre .contenido { max-width: 30rem; }
+/* En escritorio el cierre va sobre una tarjeta marfil: el último plano tiene tela azul marino detrás del texto */
+@media (min-width: 641px) {
+  .cierre .contenido { background: rgba(246, 241, 231, .94); padding: 28px 32px 26px; border: 1px solid var(--linea); max-width: 27rem; }
+}
 .cierre h2 { font: 400 clamp(2rem, 5vw, 3.3rem)/1.05 var(--display); margin: 0 0 12px; text-wrap: balance; }
 .ficha { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--tinta-suave); font-size: .95rem; }
 .ficha li + li::before { content: "·"; margin-right: 18px; color: var(--oro); }
@@ -210,6 +214,10 @@ a { color: inherit; }
     border-top: 1px solid var(--linea);
     padding-block: 18px calc(env(safe-area-inset-bottom, 0px) + 56px);
   }
+  /* y la escena sube para que el anillo en la mano quede por encima de la hoja */
+  #escena { transition: transform .7s ease; }
+  :root[data-cierre="si"] #escena { transform: translateY(-19vh); }
+  :root[data-movimiento="reducido"] #escena { transform: none; }
   .cierre h2 { font-size: 1.55rem; margin-bottom: 8px; }
   .cierre .ficha { margin-bottom: 14px; }
   .cierre .boton { padding: 14px 22px; }
@@ -235,7 +243,7 @@ a { color: inherit; }
 <header class="barra">
   <a class="placa" href="#inicio" aria-label="Diflor, volver al inicio"><img src="assets/logo-diflor.jpg" alt="Diflor, la joya que hay en ti" width="1024" height="550"></a>
   <div class="acciones">
-    <span class="aviso" id="aviso-prototipo">Prototipo privado · animática provisional</span>
+    <span class="aviso" id="aviso-prototipo">Prototipo privado</span>
     <button class="chip" id="movimiento" type="button" aria-pressed="false">Movimiento reducido</button>
   </div>
 </header>
@@ -251,7 +259,7 @@ a { color: inherit; }
       </div>
     </section>
 
-    <section class="capa capitulo" data-desde="0.06" data-hasta="0.175">
+    <section class="capa capitulo" data-desde="0.05" data-hasta="0.165">
       <div class="contenido">
         <p class="rotulo">Capítulo I</p>
         <h2>El origen</h2>
@@ -259,7 +267,7 @@ a { color: inherit; }
       </div>
     </section>
 
-    <section class="capa capitulo" data-desde="0.215" data-hasta="0.355">
+    <section class="capa capitulo" data-desde="0.21" data-hasta="0.35">
       <div class="contenido">
         <p class="rotulo">Capítulo II</p>
         <h2>La fusión</h2>
@@ -275,7 +283,7 @@ a { color: inherit; }
       </div>
     </section>
 
-    <section class="capa capitulo" data-desde="0.59" data-hasta="0.745">
+    <section class="capa capitulo" data-desde="0.60" data-hasta="0.745">
       <div class="contenido">
         <p class="rotulo">Capítulo IV</p>
         <h2>El detalle</h2>
@@ -283,7 +291,7 @@ a { color: inherit; }
       </div>
     </section>
 
-    <section class="capa cierre" data-desde="0.81" data-hasta="1.2">
+    <section class="capa cierre" data-desde="0.90" data-hasta="1.2">
       <div class="contenido">
         <p class="rotulo">La joya que hay en ti</p>
         <h2>Anillo de compromiso de oro 10K con zirconia</h2>
@@ -317,11 +325,11 @@ a { color: inherit; }
       <div><p class="rotulo">Capítulo III</p><h2>El molde</h2><p>Un hilo de metal encendido busca su forma: un aro, el círculo que no tiene principio ni final.</p></div>
     </section>
     <section class="paso">
-      <img data-cuadro="0.745" alt="El anillo de oro con zirconia central, baguettes laterales y pavé, visto de frente." loading="lazy" width="1280" height="720">
+      <img data-cuadro="0.755" alt="El anillo de oro con zirconia central, baguettes laterales y pavé, visto de frente." loading="lazy" width="1280" height="720">
       <div><p class="rotulo">Capítulo IV</p><h2>El detalle</h2><p>Una zirconia redonda al centro, sostenida por cuatro uñas. Dos baguettes a los lados y un camino de pavé sobre los hombros del aro.</p></div>
     </section>
     <section class="paso">
-      <img data-cuadro="0.97" alt="El anillo junto a una mano que lo lleva puesto." loading="lazy" width="1280" height="720">
+      <img data-cuadro="0.97" alt="Una mano sobre lino marfil lleva puesto el anillo." loading="lazy" width="1280" height="720">
       <div>
         <p class="rotulo">La joya que hay en ti</p>
         <h2>Anillo de compromiso de oro 10K con zirconia</h2>
@@ -337,7 +345,7 @@ a { color: inherit; }
 <div class="progreso" aria-hidden="true">
   <span id="capitulo-actual">Inicio</span>
   <span class="riel"><span class="avance" id="avance"></span>
-    <span class="marca" style="left:6%"></span><span class="marca" style="left:21.5%"></span><span class="marca" style="left:40%"></span><span class="marca" style="left:59%"></span><span class="marca" style="left:81%"></span>
+    <span class="marca" style="left:5%"></span><span class="marca" style="left:21%"></span><span class="marca" style="left:40%"></span><span class="marca" style="left:60%"></span><span class="marca" style="left:90%"></span>
   </span>
 </div>
 
@@ -345,14 +353,14 @@ a { color: inherit; }
 /* ====== Configuración de la película: es lo único que cambia al sustituir la animática ======
    Al tener el MP4 final: herramientas/extraer_fotogramas.sh genera los cuadros y dice qué valores poner aquí. */
 var PELICULA = {
-  total: 192,                 // número de cuadros en frames/
+  total: 260,                 // número de cuadros en frames/
   ruta: function (i) { return 'frames/f_' + String(i).padStart(4, '0') + '.webp'; },
   ancho: 1280, alto: 720,
-  provisional: true,          // false cuando sean los cuadros de la película real
-  tonoClaroDesde: 0.69,       // avance (0 a 1) en que la imagen se vuelve clara y el texto pasa a azul marino
+  provisional: false,          // false cuando sean los cuadros de la película real
+  tonoClaroDesde: 0.715,       // avance (0 a 1) en que la imagen se vuelve clara y el texto pasa a azul marino
   // Encuadre en pantallas verticales: [avance, x del sujeto de 0 a 1]. Mantiene el anillo dentro del recorte.
-  foco: [[0, 0.5], [0.40, 0.5], [0.47, 0.44], [0.56, 0.5], [0.81, 0.5], [0.906, 0.5625], [1, 0.5625]],
-  capitulos: [[0, 'Inicio'], [0.06, 'I · El origen'], [0.215, 'II · La fusión'], [0.40, 'III · El molde'], [0.59, 'IV · El detalle'], [0.81, 'Diflor']]
+  foco: [[0, 0.5], [0.06, 0.5], [0.15, 0.56], [0.19, 0.5], [0.50, 0.5], [0.56, 0.52], [0.60, 0.5], [0.80, 0.5], [0.84, 0.56], [0.90, 0.51], [1, 0.51]],
+  capitulos: [[0, 'Inicio'], [0.05, 'I · El origen'], [0.21, 'II · La fusión'], [0.40, 'III · El molde'], [0.60, 'IV · El detalle'], [0.90, 'Diflor']]
 };
 
 (function () {
@@ -502,6 +510,7 @@ var PELICULA = {
     objetivo = 1 + p * (PELICULA.total - 1);
     pedirCuadro();
     raiz.setAttribute('data-tono', p >= PELICULA.tonoClaroDesde ? 'claro' : 'oscuro');
+    raiz.setAttribute('data-cierre', p >= 0.9 ? 'si' : 'no');
     avanceEl.style.width = (p * 100).toFixed(2) + '%';
     var nombre = PELICULA.capitulos[0][1];
     PELICULA.capitulos.forEach(function (c) { if (p >= c[0]) nombre = c[1]; });

@@ -116,4 +116,4 @@ Fotograma inicial: último fotograma exacto del clip 4. Sin fotograma final.
 4. Comparar el anillo sobre la mano y en el cierre con las fotos de `referencias-anillo/originales/`.
 5. `herramientas/extraer_fotogramas.sh pelicula.mp4 12` para pasar la película a la landing.
 
-Todos los scripts están probados con la animática provisional (resultado: 1920×1080, 24 fps, 764 fotogramas, 31.8 s).
+Resultado del ensamblado real: 1920×1080, 24 fps, 782 fotogramas, 32.6 s.

@@ -6,30 +6,36 @@ Corto de joyería y landing privada con película al scroll, para el anillo de c
 
 | Parte | Estado |
 |---|---|
-| Película (imagen inicial + 5 clips) | **No generada.** El saldo de Higgsfield no alcanza. No se lanzó ninguna generación. |
-| Storyboard y prompts | Listos: `storyboard.md` y `prompts/prompts.json`. |
-| Referencias del anillo | Listas: `referencias-anillo/`. |
+| Película | **Generada y ensamblada:** `entregables/diflor_del-oro-a-tus-manos_1920x1080_24fps.mp4` (1920×1080, 24 fps, 32.6 s, sin audio). |
+| Clips y fotogramas clave | `entregables/clips/` (los cinco clips tal como salieron y `clip4_con-anillo-real.mp4`) y `entregables/fotogramas-clave/`. |
+| Storyboard y prompts | `storyboard.md` y `prompts/prompts.json`; se usaron sin cambios. |
+| Referencias del anillo | `referencias-anillo/`. |
 | Marca Diflor | Logotipo oficial y paleta documentada: `marca/`. |
-| Landing | Prototipo funcional con **animática provisional** en lugar de la película: `landing/`. |
-| Scripts de ensamblado | Listos y probados con la animática: `herramientas/`. |
-| MP4 | Solo la animática (`entregables/animatica-provisional_NO-es-la-pelicula.mp4`). No es la película. |
+| Landing | Con los fotogramas de la película real: `landing/`. |
 
-Nada se publicó, no se activaron anuncios y no se cambió nada en Shopify (solo consultas de lectura).
+Nada se publicó en ningún dominio, no se activaron anuncios y no se cambió nada en Shopify (solo consultas de lectura).
 
 ## Créditos de Higgsfield
 
-| Concepto | Costo cotizado hoy |
-|---|---|
-| Imagen inicial · Seedream 5.5 · 2K · 16:9 | 1.5 |
-| Clips 1 a 4 · MAGI-2 · 1080p · 6 s (15 c/u) | 60 |
-| Clip 5 · MAGI-2 · 1080p · 8 s | 20 |
-| **Total** | **81.5** |
+| Generación | Modelo | Créditos |
+|---|---|---|
+| Imagen inicial · 2K · 16:9 | Seedream 5.5 | 1.5 |
+| Clips 1 a 4 · 1080p · 6 s (15 c/u) | MAGI-2 | 60 |
+| Clip 5 · 1080p · 8 s | MAGI-2 | 20 |
+| **Total cotizado y lanzado** | | **81.5** |
 
-- **Saldo de la cuenta:** 74.5 créditos (plan lite).
-- **Faltan:** 7 créditos para una pasada sin repeticiones.
-- **Créditos usados en este trabajo:** 0.
-- La cotización vigente coincide con la estimación del PDF (81.5). No incluye repeticiones: cada clip de 6 s que haya que repetir cuesta 15 y el de 8 s cuesta 20.
-- Otras duraciones cotizadas como referencia: 5 s = 12.5 créditos, 4 s = 10 créditos.
+- Saldo antes de generar: 274.5 créditos. Una sola pasada, **sin repeticiones**: seis generaciones.
+- Sonido y «enhance prompt» apagados en todos los clips.
+
+## Qué se hizo con la joya
+
+- **Clip 4:** el modelo dibujó un anillo parecido pero distinto (aro más grueso y rosado, baguettes más grandes con engaste propio, tres piedras de pavé por lado, canasta diferente). Ver `entregables/fotogramas-clave/comparacion_clip4-generado_vs_foto-real.jpg`.
+- En lugar de regenerar, en el último medio segundo del clip 4 (anillo quieto sobre fondo marfil) se borró el anillo generado y se colocó el recorte de la **foto real de frente** (`referencias-anillo/recortes/78312ML_frente_recorte.png`) con `herramientas/sustituir_anillo_clip4.py`. El cambio va cubierto por un destello local sobre la piedra; no es una disolvencia de cuadro completo.
+- **Limitación visible:** desde que el anillo sale del metal hasta ese destello (unos 3.5 s, del segundo 20.6 al 24.1) se ve el anillo que dibujó el modelo, no el real.
+- **Clip 5:** parte del fotograma con el anillo real. El modelo lo llevó a la mano conservando piedra redonda en cuatro uñas, baguette a lo largo del aro y una hilera de pavé. Diferencias frente a las fotos: el aro se ve algo más ancho, la baguette algo más grande y la hilera muestra unas siete piedras. Ver `comparacion_cierre_vs_fotos-reales.jpg`.
+- El logotipo del cierre es el archivo oficial, sobrepuesto en posproducción los últimos 3 s.
+- Uniones: cada clip empezó en el último fotograma exacto del anterior (sin fotograma final impuesto). Revisión en `uniones_pelicula-final.jpg`; el detector de cambios de escena no marcó ningún corte.
+- Los clips salen de MAGI-2 a 25 fps; el ensamblado los pasa a 24 fps.
 
 ## Producto verificado en Shopify
 
@@ -77,19 +83,17 @@ La foto principal es una vista en tres cuartos acostada; no sirve como frente ni
 - `index.html`: página única en español. Capítulos «El origen», «La fusión», «El molde», «El detalle» y cierre con enlace a la variante talla 7. Progreso discreto abajo. Botón «Movimiento reducido» (y respeta la preferencia del sistema): cambia la película por cinco imágenes fijas.
 - Carga progresiva: primero 1 de cada 16 cuadros y luego afina; en teléfono se queda en la mitad de los cuadros y con ahorro de datos en una cuarta parte.
 - En pantallas verticales el recorte sigue al anillo (tabla `foco` en la configuración `PELICULA` del HTML) y el texto del cierre baja a una hoja inferior.
-- `frames/`: 192 cuadros WebP 1280×720 (2.1 MB) de la **animática provisional**. No es la película: son formas y luz generadas por código (`herramientas/animatica_provisional.py`) con la foto real del anillo y una foto real de la galería. Sin IA y sin créditos.
+- `frames/`: 260 cuadros WebP 1280×720 (8.3 MB) de la película real, a 8 por segundo y sin el logotipo sobrepuesto (la página ya lo lleva). En escritorio el cierre va sobre una tarjeta marfil; en teléfono la escena sube para que el anillo quede sobre la hoja inferior.
 - `preview-privada.html`: la misma página en el formato de la vista previa privada (`herramientas/construir_preview.py`).
 - Para verla en local: `cd landing && python3 -m http.server 8000`.
 - No está publicada en ningún dominio ni enlazada desde la tienda. Lleva `noindex`.
 
-## Cómo retomar cuando haya saldo
+## Cómo se rehace
 
-1. Confirmar saldo y cotización (81.5 más el margen para repeticiones que se apruebe).
-2. Generar la imagen inicial con el prompt de `storyboard.md`.
-3. Clips 1 a 5 en orden; después de cada uno, `herramientas/ultimo_fotograma.sh` y revisión visual antes del siguiente.
-4. Aplicar el protocolo de fidelidad de la joya (`storyboard.md`) en los clips 4 y 5.
-5. `herramientas/revisar_uniones.sh`, `herramientas/ensamblar.sh` (añade el logotipo oficial), y comparar la joya con las referencias.
-6. `herramientas/extraer_fotogramas.sh pelicula.mp4 12`, ajustar `PELICULA` en `landing/index.html` y regenerar la preview.
+1. Imagen inicial y clips 1 a 5 con los prompts de `storyboard.md`; después de cada clip, `herramientas/ultimo_fotograma.sh` y subir ese fotograma como `start_image` del siguiente.
+2. Clip 4: extraer sus fotogramas y correr `herramientas/sustituir_anillo_clip4.py`; el último fotograma resultante es el inicio del clip 5.
+3. `LOGO_POS="1340:50" herramientas/ensamblar.sh salida.mp4 clip1 … clip5 marca/Logotipo-Diflor_transparente-1600.png 3`.
+4. Cuadros de la landing y `herramientas/construir_preview.py`.
 
 ## Fuentes
 
