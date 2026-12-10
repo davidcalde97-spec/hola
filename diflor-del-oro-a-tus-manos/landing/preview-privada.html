@@ -212,6 +212,7 @@ h1 .oro { color: var(--oro); }
   }
   /* y la escena sube para que el anillo en la mano quede por encima de la hoja */
   #escena { transition: transform .7s ease; }
+  @supports (height: 100lvh) { #escena { bottom: auto; height: 100lvh; } }
   :root[data-cierre="si"] #escena { transform: translateY(-19vh); }
   :root[data-movimiento="reducido"] #escena { transform: none; }
   .cierre h2 { font-size: 1.55rem; margin-bottom: 8px; }
@@ -452,29 +453,68 @@ var PELICULA = {
     }
     return f[f.length - 1][1];
   }
+  // Cuadros ya decodificados cerca del punto actual: dibujar uno de estos no traba el scroll.
+  // Solo se guarda una ventana corta para no llenar la memoria del teléfono.
+  var listos = {}, decodificando = {}, enCurso = 0, VENTANA = 12, MARGEN = 20;
+  var puedeBitmap = typeof createImageBitmap === 'function';
+  function prepararCerca() {
+    if (!puedeBitmap) return;
+    var c = Math.round(actual), k;
+    for (k in listos) if (Math.abs(k - c) > MARGEN) { if (listos[k].close) listos[k].close(); delete listos[k]; }
+    for (var d = 0; d <= VENTANA && enCurso < 3; d++) {
+      for (var s = -1; s <= 1; s += 2) {
+        var i = c + d * s;
+        if (d === 0 && s === 1) continue;
+        if (i < 1 || i > PELICULA.total || !cuadros[i] || listos[i] || decodificando[i] || enCurso >= 3) continue;
+        decodificando[i] = 1; enCurso++;
+        (function (i) {
+          createImageBitmap(cuadros[i]).then(function (bm) {
+            if (Math.abs(i - Math.round(actual)) > MARGEN) { if (bm.close) bm.close(); } else listos[i] = bm;
+          }).catch(function () {}).then(function () {
+            delete decodificando[i]; enCurso--; pedirCuadro();
+          });
+        })(i);
+      }
+    }
+  }
+  function listoMasCercano(i) {
+    for (var d = 0; d <= MARGEN; d++) {
+      if (listos[i - d]) return i - d;
+      if (listos[i + d]) return i + d;
+    }
+    return 0;
+  }
+  var primerDibujo = false;
   function dibujar() {
     var i = Math.round(actual);
-    if (i === dibujado) return;
-    var img = masCercano(i);
-    if (!img) return;
+    prepararCerca();
+    var n = puedeBitmap ? listoMasCercano(i) : 0;
+    var img = n ? listos[n] : null;
+    if (!img && (!puedeBitmap || !primerDibujo)) { img = masCercano(i); n = -1000 - i; }   // respaldo: solo al arrancar
+    if (!img) return false;
+    if (n === dibujado) return n === i;
+    var iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight;
     var cw = lienzo.width, ch = lienzo.height;
-    var esc = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
-    var w = img.naturalWidth * esc, h = img.naturalHeight * esc;
+    var esc = Math.max(cw / iw, ch / ih);
+    var w = iw * esc, h = ih * esc;
     var p = (actual - 1) / (PELICULA.total - 1);
     var x = Math.min(0, Math.max(cw - w, cw / 2 - focoEn(p) * w));
     ctx.drawImage(img, x, (ch - h) / 2, w, h);
-    dibujado = i;
+    dibujado = n; primerDibujo = true;
+    return n === i || (n > 0 && !cuadros[i]);
   }
   function ciclo() {
     var dif = objetivo - actual;
     actual = Math.abs(dif) < 0.05 ? objetivo : actual + dif * 0.14;   // suaviza el avance para que se sienta como video
-    dibujar();
-    if (actual !== objetivo) requestAnimationFrame(ciclo); else enMarcha = false;
+    var alDia = dibujar();
+    if (actual !== objetivo || (!alDia && enCurso > 0)) requestAnimationFrame(ciclo); else enMarcha = false;
   }
   function pedirCuadro() { if (!enMarcha) { enMarcha = true; requestAnimationFrame(ciclo); } }
   function ajustar() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = Math.round(window.innerWidth * dpr), h = Math.round(window.innerHeight * dpr);
+    // El lienzo nunca es mayor que el cuadro de la película: ampliar lo hace el navegador (más ligero y se ve igual).
+    var dpr = Math.min(window.devicePixelRatio || 1, 2, 1 / Math.max(lienzo.clientWidth / PELICULA.ancho, lienzo.clientHeight / PELICULA.alto));
+    var w = Math.round(lienzo.clientWidth * dpr), h = Math.round(lienzo.clientHeight * dpr);
+    if (!w || !h) return;
     if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; dibujado = -1; pedirCuadro(); }
   }
 
@@ -487,7 +527,7 @@ var PELICULA = {
   }
   function alScroll() {
     if (raiz.getAttribute('data-movimiento') === 'reducido') return;
-    var recorrido = pista.offsetHeight - window.innerHeight;
+    var recorrido = pista.offsetHeight - (lienzo.clientHeight || window.innerHeight);
     var p = recorrido > 0 ? Math.min(1, Math.max(0, (window.scrollY - pista.offsetTop) / recorrido)) : 0;
     objetivo = 1 + p * (PELICULA.total - 1);
     pedirCuadro();
@@ -505,8 +545,16 @@ var PELICULA = {
       c.classList.toggle('activa', o > 0.6);
     });
   }
-  window.addEventListener('scroll', alScroll, { passive: true });
-  window.addEventListener('resize', function () { ajustar(); alScroll(); });
+  var scrollPendiente = false, anchoPrevio = window.innerWidth;
+  window.addEventListener('scroll', function () {
+    if (scrollPendiente) return;
+    scrollPendiente = true;
+    requestAnimationFrame(function () { scrollPendiente = false; alScroll(); });
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    ajustar();
+    if (window.innerWidth !== anchoPrevio) { anchoPrevio = window.innerWidth; alScroll(); }
+  });
 
   fijarMovimiento(preferencia ? preferencia === 'reducido' : !!(medio && medio.matches), false);
   if (raiz.getAttribute('data-movimiento') === 'reducido') carga.classList.add('lista');
