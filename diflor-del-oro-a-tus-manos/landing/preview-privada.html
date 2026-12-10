@@ -1,0 +1,513 @@
+<title>Del oro a tus manos</title>
+<meta name="claude:search" content="Prototipo privado de una landing de joyería para Diflor en español de México. Una película avanza con el scroll en cuatro capítulos (El origen, La fusión, El molde, El detalle) y cierra con el anillo de compromiso de oro 10K con zirconia, talla 7, SKU 78312ML, y el enlace a su ficha. Por ahora muestra una animática provisional; incluye progreso discreto y modo de movimiento reducido.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courgette&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Roboto:wght@400;500&display=swap">
+<style>
+/* Composición: una sola escena fija a pantalla completa (la película) y, encima, texto alineado
+   a la izquierda que entra y sale con el scroll; el cierre sube arriba para dejar libre el anillo. */
+:root {
+  color-scheme: dark;
+  /* Marca Diflor: valores leídos del kit global de diflor.com */
+  --azul-marino: #25346C;   /* texto de marca y «DI» del logotipo */
+  --azul: #5567A3;          /* color primario del sitio */
+  --oro: #DDBC22;           /* acento del sitio y «flor» del logotipo */
+  --blanco: #FFFFFF;        /* secundario del sitio y fondo del logotipo */
+  /* Derivados para la película (no son colores de marca) */
+  --noche: #0A0E1D;         /* azul marino llevado casi a negro: fondo de las escenas oscuras */
+  --marfil: #F6F1E7;        /* luz del plano final */
+  --tinta: var(--blanco);
+  --tinta-suave: rgba(255, 255, 255, .72);
+  --linea: rgba(255, 255, 255, .28);
+  --display: "Playfair Display", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --texto: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --manuscrita: "Courgette", "Brush Script MT", "Segoe Script", cursive;
+  --lado-i: max(20px, env(safe-area-inset-left, 0px));
+  --lado-d: max(20px, env(safe-area-inset-right, 0px));
+}
+:root[data-tono="claro"] {
+  --tinta: var(--azul-marino);
+  --tinta-suave: rgba(37, 52, 108, .78);
+  --linea: rgba(37, 52, 108, .28);
+}
+html { scroll-behavior: auto; }
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+
+/* ---------- Escena fija ---------- */
+#escena { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: var(--noche); }
+.velo {
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 14, 29, .55) 0, rgba(10, 14, 29, 0) 22%),
+    linear-gradient(0deg, rgba(10, 14, 29, .72) 0, rgba(10, 14, 29, 0) 46%);
+  transition: opacity .5s;
+}
+:root[data-tono="claro"] .velo { opacity: 0; }
+
+/* ---------- Barra superior ---------- */
+.barra {
+  position: fixed; inset: 0 0 auto; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-block: calc(env(safe-area-inset-top, 0px) + 14px) 14px;
+  padding-left: var(--lado-i); padding-right: var(--lado-d);
+}
+.placa {
+  display: block; background: var(--blanco); border-radius: 999px;
+  padding: 6px 18px; line-height: 0; box-shadow: 0 6px 24px rgba(10, 14, 29, .28);
+}
+.placa img { height: 40px; width: auto; display: block; }
+.acciones { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.chip {
+  font: 500 12px/1 var(--texto); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--tinta); background: transparent; border: 1px solid var(--linea);
+  border-radius: 999px; padding: 10px 14px; cursor: pointer; text-decoration: none;
+  transition: color .4s, border-color .4s, background .2s;
+}
+.chip:hover { background: rgba(221, 188, 34, .16); border-color: var(--oro); }
+.chip[aria-pressed="true"] { background: var(--oro); border-color: var(--oro); color: var(--azul-marino); }
+.aviso {
+  font: 400 11px/1.3 var(--texto); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--tinta-suave); transition: color .4s;
+}
+
+/* ---------- Texto sobre la película ---------- */
+.pista { position: relative; height: 900vh; }
+.capa {
+  position: fixed; left: 0; right: 0; z-index: 3;
+  padding-left: var(--lado-i); padding-right: var(--lado-d);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: color .4s;
+}
+.capa.visible { visibility: visible; }
+.capa.activa { pointer-events: auto; }
+.rotulo {
+  font: 500 12px/1.2 var(--texto); letter-spacing: .26em; text-transform: uppercase;
+  color: var(--oro); margin: 0 0 14px;
+}
+:root[data-tono="claro"] .rotulo { color: var(--azul); }
+
+.intro { top: 0; bottom: 0; display: grid; align-content: center; justify-items: start; opacity: 1; visibility: visible; }
+.intro .contenido { max-width: 34rem; }
+.intro h1 {
+  font: 400 clamp(2.9rem, 9vw, 6.2rem)/.98 var(--display); letter-spacing: -.01em;
+  margin: 0 0 22px; text-wrap: balance;
+}
+.intro h1 em { font-style: italic; color: var(--oro); }
+.intro p { margin: 0; max-width: 28rem; color: var(--tinta-suave); }
+.desliza {
+  margin-top: 34px; display: inline-flex; align-items: center; gap: 12px;
+  font: 400 1.25rem/1 var(--manuscrita); color: var(--blanco);
+}
+.desliza::after {
+  content: ""; width: 1px; height: 44px; background: linear-gradient(var(--oro), transparent);
+  animation: baja 2.2s ease-in-out infinite;
+}
+@keyframes baja { 0%, 100% { transform: translateY(-6px); opacity: .4; } 50% { transform: translateY(6px); opacity: 1; } }
+
+.capitulo { bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); }
+.capitulo .contenido { max-width: 30rem; }
+.capitulo h2 {
+  font: 400 clamp(2rem, 5.2vw, 3.5rem)/1.04 var(--display); margin: 0 0 14px; text-wrap: balance;
+}
+.capitulo p { margin: 0; color: var(--tinta-suave); max-width: 27rem; }
+
+.cierre { top: calc(env(safe-area-inset-top, 0px) + 96px); }
+.cierre .contenido { max-width: 30rem; }
+.cierre h2 { font: 400 clamp(2rem, 5vw, 3.3rem)/1.05 var(--display); margin: 0 0 12px; text-wrap: balance; }
+.ficha { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--tinta-suave); font-size: .95rem; }
+.ficha li + li::before { content: "·"; margin-right: 18px; color: var(--oro); }
+.ficha .sku { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.boton {
+  display: inline-block; font: 500 .95rem/1 var(--texto); letter-spacing: .04em;
+  background: var(--azul-marino); color: var(--blanco); text-decoration: none;
+  padding: 16px 26px; border-radius: 2px; border: 1px solid var(--azul-marino);
+  transition: background .2s, color .2s;
+}
+.boton:hover { background: var(--oro); border-color: var(--oro); color: var(--azul-marino); }
+.nota { margin: 18px 0 0; font-size: .78rem; line-height: 1.45; color: var(--tinta-suave); max-width: 27rem; }
+
+/* ---------- Progreso ---------- */
+.progreso {
+  position: fixed; z-index: 4; left: 0; right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 26px);
+  padding-left: var(--lado-i); padding-right: var(--lado-d);
+  display: flex; align-items: center; gap: 14px;
+  font: 500 11px/1 var(--texto); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--tinta-suave); transition: color .4s;
+}
+.progreso .riel { position: relative; flex: 0 1 220px; height: 1px; background: var(--linea); }
+.progreso .avance { position: absolute; inset: 0 auto 0 0; width: 0; height: 1px; background: var(--oro); box-shadow: 0 0 0 .5px var(--oro); }
+.progreso .marca { position: absolute; top: -3px; width: 1px; height: 7px; background: var(--linea); }
+
+/* ---------- Carga ---------- */
+#carga {
+  position: fixed; inset: 0; z-index: 9; background: var(--noche);
+  display: grid; place-items: center; text-align: center; transition: opacity .6s;
+  padding-left: var(--lado-i); padding-right: var(--lado-d);
+}
+#carga.lista { opacity: 0; pointer-events: none; }
+#carga p { margin: 18px 0 0; font: 500 12px/1 var(--texto); letter-spacing: .24em; text-transform: uppercase; color: rgba(255, 255, 255, .72); font-variant-numeric: tabular-nums; }
+#carga .placa { display: inline-block; }
+#carga .placa img { height: 64px; }
+
+/* ---------- Movimiento reducido: la misma historia en imágenes fijas ---------- */
+.estatico { display: none; }
+:root[data-movimiento="reducido"] { --tinta: var(--azul-marino); --tinta-suave: rgba(37, 52, 108, .78); --linea: rgba(37, 52, 108, .28); color-scheme: light; }
+:root[data-movimiento="reducido"] body { background: var(--marfil); }
+:root[data-movimiento="reducido"] #escena,
+:root[data-movimiento="reducido"] .velo,
+:root[data-movimiento="reducido"] .pista,
+:root[data-movimiento="reducido"] .progreso,
+:root[data-movimiento="reducido"] #carga { display: none; }
+:root[data-movimiento="reducido"] .barra { position: sticky; top: env(safe-area-inset-top, 0px); background: var(--marfil); border-bottom: 1px solid var(--linea); }
+:root[data-movimiento="reducido"] .placa { box-shadow: none; }
+:root[data-movimiento="reducido"] .estatico {
+  display: block; max-width: 60rem; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: var(--lado-i); padding-right: var(--lado-d);
+}
+.estatico h1 { font: 400 clamp(2.6rem, 8vw, 4.6rem)/1 var(--display); margin: 0 0 14px; text-wrap: balance; }
+.estatico h1 em { font-style: italic; color: var(--azul); }
+.estatico > p { margin: 0 0 40px; max-width: 34rem; color: var(--tinta-suave); }
+.estatico .paso { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-bottom: 44px; }
+.estatico .paso img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; object-fit: cover; background: var(--noche); }
+.estatico .paso div { min-width: 0; }
+.estatico h2 { font: 400 clamp(1.7rem, 4vw, 2.4rem)/1.08 var(--display); margin: 0 0 10px; }
+.estatico .paso p { margin: 0; color: var(--tinta-suave); }
+.estatico .rotulo { color: var(--azul); }
+.estatico .firma { display: block; width: min(320px, 70%); height: auto; margin: 8px 0 0; }
+@media (max-width: 640px) { .estatico .paso { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+
+/* ---------- Teléfono ---------- */
+@media (max-width: 640px) {
+  .placa { padding: 5px 14px; }
+  .placa img { height: 32px; }
+  .aviso { display: none; }
+  .chip { padding: 9px 11px; font-size: 11px; }
+  .intro { align-content: end; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); }
+  .capitulo { bottom: calc(env(safe-area-inset-bottom, 0px) + 72px); }
+  .capitulo h2 { margin-bottom: 8px; }
+  .capitulo p, .cierre .ficha { font-size: .92rem; }
+  /* En teléfono el cierre baja a una hoja inferior para dejar el anillo a la vista */
+  .cierre {
+    top: auto; bottom: 0; background: var(--marfil);
+    border-top: 1px solid var(--linea);
+    padding-block: 18px calc(env(safe-area-inset-bottom, 0px) + 56px);
+  }
+  .cierre h2 { font-size: 1.55rem; margin-bottom: 8px; }
+  .cierre .ficha { margin-bottom: 14px; }
+  .cierre .boton { padding: 14px 22px; }
+  .cierre .nota { margin-top: 12px; font-size: .72rem; }
+  .progreso .riel { flex-basis: 140px; }
+}
+@media (prefers-reduced-motion: reduce) { .desliza::after { animation: none; } }
+</style>
+<div id="carga" aria-live="polite">
+  <div>
+    <span class="placa"><img src="assets/logo-diflor.jpg" alt="Diflor, la joya que hay en ti" width="1024" height="550"></span>
+    <p id="carga-texto">Preparando la película</p>
+  </div>
+</div>
+
+<canvas id="escena" aria-hidden="true"></canvas>
+<div class="velo" aria-hidden="true"></div>
+
+<header class="barra">
+  <a class="placa" href="#inicio" aria-label="Diflor, volver al inicio"><img src="assets/logo-diflor.jpg" alt="Diflor, la joya que hay en ti" width="1024" height="550"></a>
+  <div class="acciones">
+    <span class="aviso" id="aviso-prototipo">Prototipo privado · animática provisional</span>
+    <button class="chip" id="movimiento" type="button" aria-pressed="false">Movimiento reducido</button>
+  </div>
+</header>
+
+<main>
+  <div class="pista" id="inicio">
+    <section class="capa intro visible activa" data-desde="0" data-hasta="0.045" data-entrada="0">
+      <div class="contenido">
+        <p class="rotulo">Diflor · Anillo de compromiso</p>
+        <h1>Del oro <em>a tus manos</em></h1>
+        <p>Una historia en cuatro capítulos sobre cómo un destello se vuelve promesa.</p>
+        <span class="desliza">Desliza para descubrir</span>
+      </div>
+    </section>
+
+    <section class="capa capitulo" data-desde="0.06" data-hasta="0.175">
+      <div class="contenido">
+        <p class="rotulo">Capítulo I</p>
+        <h2>El origen</h2>
+        <p>Antes de ser joya, el oro es una línea de luz en la piedra. Aquí empieza todo: con un fragmento que se suelta.</p>
+      </div>
+    </section>
+
+    <section class="capa capitulo" data-desde="0.215" data-hasta="0.355">
+      <div class="contenido">
+        <p class="rotulo">Capítulo II</p>
+        <h2>La fusión</h2>
+        <p>El oro puro se funde a 1,064 °C. En el crisol deja de ser piedra y aprende a moverse.</p>
+      </div>
+    </section>
+
+    <section class="capa capitulo" data-desde="0.40" data-hasta="0.545">
+      <div class="contenido">
+        <p class="rotulo">Capítulo III</p>
+        <h2>El molde</h2>
+        <p>Un hilo de metal encendido busca su forma: un aro, el círculo que no tiene principio ni final.</p>
+      </div>
+    </section>
+
+    <section class="capa capitulo" data-desde="0.59" data-hasta="0.745">
+      <div class="contenido">
+        <p class="rotulo">Capítulo IV</p>
+        <h2>El detalle</h2>
+        <p>Una zirconia redonda al centro, sostenida por cuatro uñas. Dos baguettes a los lados y un camino de pavé sobre los hombros del aro.</p>
+      </div>
+    </section>
+
+    <section class="capa cierre" data-desde="0.81" data-hasta="1.2">
+      <div class="contenido">
+        <p class="rotulo">La joya que hay en ti</p>
+        <h2>Anillo de compromiso de oro 10K con zirconia</h2>
+        <ul class="ficha">
+          <li>Oro de 10K</li>
+          <li>Zirconia</li>
+          <li>Talla 7</li>
+          <li class="sku">SKU 78312ML</li>
+        </ul>
+        <a class="boton" href="https://imperialjewelry.com.mx/products/anillo-de-compromiso-de-oro-10k-con-piedra-zirconia?variant=46252403196090" target="_blank" rel="noopener">Ver la ficha del anillo</a>
+        <p class="nota">Recreación artística. Las escenas no representan el origen del oro ni el proceso de fabricación de esta pieza. Precio y disponibilidad se consultan en la ficha.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Versión sin película: se muestra con «Movimiento reducido» -->
+  <article class="estatico" id="estatico">
+    <p class="rotulo">Diflor · Anillo de compromiso</p>
+    <h1>Del oro <em>a tus manos</em></h1>
+    <p>Una historia en cuatro capítulos sobre cómo un destello se vuelve promesa.</p>
+    <section class="paso">
+      <img data-cuadro="0.09" alt="Una veta dorada cruza la piedra oscura en diagonal." loading="lazy" width="1280" height="720">
+      <div><p class="rotulo">Capítulo I</p><h2>El origen</h2><p>Antes de ser joya, el oro es una línea de luz en la piedra. Aquí empieza todo: con un fragmento que se suelta.</p></div>
+    </section>
+    <section class="paso">
+      <img data-cuadro="0.36" alt="El metal fundido gira dentro de un crisol visto desde arriba." loading="lazy" width="1280" height="720">
+      <div><p class="rotulo">Capítulo II</p><h2>La fusión</h2><p>El oro puro se funde a 1,064 °C. En el crisol deja de ser piedra y aprende a moverse.</p></div>
+    </section>
+    <section class="paso">
+      <img data-cuadro="0.54" alt="Un hilo de metal encendido cae del crisol al molde." loading="lazy" width="1280" height="720">
+      <div><p class="rotulo">Capítulo III</p><h2>El molde</h2><p>Un hilo de metal encendido busca su forma: un aro, el círculo que no tiene principio ni final.</p></div>
+    </section>
+    <section class="paso">
+      <img data-cuadro="0.745" alt="El anillo de oro con zirconia central, baguettes laterales y pavé, visto de frente." loading="lazy" width="1280" height="720">
+      <div><p class="rotulo">Capítulo IV</p><h2>El detalle</h2><p>Una zirconia redonda al centro, sostenida por cuatro uñas. Dos baguettes a los lados y un camino de pavé sobre los hombros del aro.</p></div>
+    </section>
+    <section class="paso">
+      <img data-cuadro="0.97" alt="El anillo junto a una mano que lo lleva puesto." loading="lazy" width="1280" height="720">
+      <div>
+        <p class="rotulo">La joya que hay en ti</p>
+        <h2>Anillo de compromiso de oro 10K con zirconia</h2>
+        <ul class="ficha"><li>Oro de 10K</li><li>Zirconia</li><li>Talla 7</li><li class="sku">SKU 78312ML</li></ul>
+        <a class="boton" href="https://imperialjewelry.com.mx/products/anillo-de-compromiso-de-oro-10k-con-piedra-zirconia?variant=46252403196090" target="_blank" rel="noopener">Ver la ficha del anillo</a>
+        <p class="nota">Recreación artística. Las escenas no representan el origen del oro ni el proceso de fabricación de esta pieza. Precio y disponibilidad se consultan en la ficha.</p>
+      </div>
+    </section>
+    <img class="firma" src="assets/logo-diflor.jpg" alt="Diflor, la joya que hay en ti" width="1024" height="550" loading="lazy">
+  </article>
+</main>
+
+<div class="progreso" aria-hidden="true">
+  <span id="capitulo-actual">Inicio</span>
+  <span class="riel"><span class="avance" id="avance"></span>
+    <span class="marca" style="left:6%"></span><span class="marca" style="left:21.5%"></span><span class="marca" style="left:40%"></span><span class="marca" style="left:59%"></span><span class="marca" style="left:81%"></span>
+  </span>
+</div>
+
+<script>
+/* ====== Configuración de la película: es lo único que cambia al sustituir la animática ======
+   Al tener el MP4 final: herramientas/extraer_fotogramas.sh genera los cuadros y dice qué valores poner aquí. */
+var PELICULA = {
+  total: 192,                 // número de cuadros en frames/
+  ruta: function (i) { return 'frames/f_' + String(i).padStart(4, '0') + '.webp'; },
+  ancho: 1280, alto: 720,
+  provisional: true,          // false cuando sean los cuadros de la película real
+  tonoClaroDesde: 0.69,       // avance (0 a 1) en que la imagen se vuelve clara y el texto pasa a azul marino
+  // Encuadre en pantallas verticales: [avance, x del sujeto de 0 a 1]. Mantiene el anillo dentro del recorte.
+  foco: [[0, 0.5], [0.40, 0.5], [0.47, 0.44], [0.56, 0.5], [0.81, 0.5], [0.906, 0.5625], [1, 0.5625]],
+  capitulos: [[0, 'Inicio'], [0.06, 'I · El origen'], [0.215, 'II · La fusión'], [0.40, 'III · El molde'], [0.59, 'IV · El detalle'], [0.81, 'Diflor']]
+};
+
+(function () {
+  var raiz = document.documentElement;
+  var lienzo = document.getElementById('escena');
+  var ctx = lienzo.getContext('2d');
+  var carga = document.getElementById('carga');
+  var cargaTexto = document.getElementById('carga-texto');
+  var boton = document.getElementById('movimiento');
+  var avanceEl = document.getElementById('avance');
+  var capEl = document.getElementById('capitulo-actual');
+  var pista = document.querySelector('.pista');
+  var capas = Array.prototype.slice.call(document.querySelectorAll('.capa'));
+  var cuadros = new Array(PELICULA.total + 1);   // 1..total
+  var cargados = 0, objetivo = 1, actual = 1, dibujado = -1, enMarcha = false, iniciada = false;
+
+  if (!PELICULA.provisional) document.getElementById('aviso-prototipo').textContent = 'Prototipo privado';
+
+  // ---------- Movimiento reducido ----------
+  var medio = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var preferencia = null;
+  try { preferencia = localStorage.getItem('diflor-movimiento'); } catch (e) {}
+  function fijarMovimiento(reducido, guardar) {
+    raiz.setAttribute('data-movimiento', reducido ? 'reducido' : 'completo');
+    boton.setAttribute('aria-pressed', reducido ? 'true' : 'false');
+    if (guardar) { try { localStorage.setItem('diflor-movimiento', reducido ? 'reducido' : 'completo'); } catch (e) {} }
+    if (reducido) { prepararEstatico(); window.scrollTo(0, 0); }
+    else { iniciarPelicula(); ajustar(); alScroll(); }
+  }
+  boton.addEventListener('click', function () {
+    fijarMovimiento(raiz.getAttribute('data-movimiento') !== 'reducido', true);
+  });
+
+  var estaticoListo = false;
+  function prepararEstatico() {
+    if (estaticoListo) return;
+    estaticoListo = true;
+    document.querySelectorAll('.estatico img[data-cuadro]').forEach(function (img) {
+      var i = Math.max(1, Math.round(parseFloat(img.getAttribute('data-cuadro')) * PELICULA.total));
+      img.src = PELICULA.ruta(i);
+    });
+  }
+
+  // ---------- Carga progresiva: primero 1 de cada 16 cuadros, luego se afina ----------
+  function ordenDeCarga() {
+    var lento = false;
+    try { lento = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')); } catch (e) {}
+    var pequeno = Math.min(window.innerWidth, window.innerHeight) < 520;
+    var pasoFinal = lento ? 4 : (pequeno ? 2 : 1);   // en teléfono basta la mitad de los cuadros
+    var pasos = [16, 8, 4, 2, 1].filter(function (p) { return p >= pasoFinal; });
+    var visto = {}, tandas = [];
+    pasos.forEach(function (p) {
+      var tanda = [];
+      for (var i = 1; i <= PELICULA.total; i += p) if (!visto[i]) { visto[i] = 1; tanda.push(i); }
+      if (!visto[PELICULA.total]) { visto[PELICULA.total] = 1; tanda.push(PELICULA.total); }
+      tandas.push(tanda);
+    });
+    return tandas;
+  }
+  function cargarTanda(lista, alTerminar, alAvanzar) {
+    var pendientes = lista.length, cursor = 0, simultaneos = 6;
+    if (!pendientes) return alTerminar();
+    function siguiente() {
+      if (cursor >= lista.length) return;
+      var i = lista[cursor++];
+      var img = new Image();
+      img.decoding = 'async';
+      img.onload = img.onerror = function (ev) {
+        if (ev.type === 'load') { cuadros[i] = img; cargados++; dibujado = -1; pedirCuadro(); }
+        if (alAvanzar) alAvanzar(lista.length - pendientes + 1, lista.length);
+        if (--pendientes === 0) alTerminar(); else siguiente();
+      };
+      img.src = PELICULA.ruta(i);
+    }
+    for (var k = 0; k < simultaneos; k++) siguiente();
+  }
+  function iniciarPelicula() {
+    if (iniciada) return;
+    iniciada = true;
+    var tandas = ordenDeCarga(), n = 0;
+    (function seguir() {
+      if (n >= tandas.length) return;
+      var primera = n === 0;
+      cargarTanda(tandas[n++], function () {
+        if (primera) carga.classList.add('lista');
+        seguir();
+      }, primera ? function (hechos, total) {
+        cargaTexto.textContent = 'Preparando la película · ' + Math.round(hechos / total * 100) + ' %';
+      } : null);
+    })();
+  }
+
+  // ---------- Dibujo ----------
+  function masCercano(i) {
+    if (cuadros[i]) return cuadros[i];
+    for (var d = 1; d < PELICULA.total; d++) {
+      if (i - d >= 1 && cuadros[i - d]) return cuadros[i - d];
+      if (i + d <= PELICULA.total && cuadros[i + d]) return cuadros[i + d];
+    }
+    return null;
+  }
+  function focoEn(p) {
+    var f = PELICULA.foco;
+    for (var k = 1; k < f.length; k++) if (p <= f[k][0]) {
+      var t = (p - f[k - 1][0]) / (f[k][0] - f[k - 1][0] || 1);
+      return f[k - 1][1] + (f[k][1] - f[k - 1][1]) * t;
+    }
+    return f[f.length - 1][1];
+  }
+  function dibujar() {
+    var i = Math.round(actual);
+    if (i === dibujado) return;
+    var img = masCercano(i);
+    if (!img) return;
+    var cw = lienzo.width, ch = lienzo.height;
+    var esc = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+    var w = img.naturalWidth * esc, h = img.naturalHeight * esc;
+    var p = (actual - 1) / (PELICULA.total - 1);
+    var x = Math.min(0, Math.max(cw - w, cw / 2 - focoEn(p) * w));
+    ctx.drawImage(img, x, (ch - h) / 2, w, h);
+    dibujado = i;
+  }
+  function ciclo() {
+    var dif = objetivo - actual;
+    actual = Math.abs(dif) < 0.05 ? objetivo : actual + dif * 0.14;   // suaviza el avance para que se sienta como video
+    dibujar();
+    if (actual !== objetivo) requestAnimationFrame(ciclo); else enMarcha = false;
+  }
+  function pedirCuadro() { if (!enMarcha) { enMarcha = true; requestAnimationFrame(ciclo); } }
+  function ajustar() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(window.innerWidth * dpr), h = Math.round(window.innerHeight * dpr);
+    if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; dibujado = -1; pedirCuadro(); }
+  }
+
+  // ---------- Scroll ----------
+  function aparece(p, desde, hasta, entrada) {
+    var borde = 0.022;
+    var a = entrada === 0 ? 1 : Math.min(1, Math.max(0, (p - desde) / borde));
+    var b = Math.min(1, Math.max(0, (hasta - p) / borde));
+    return Math.min(a, b);
+  }
+  function alScroll() {
+    if (raiz.getAttribute('data-movimiento') === 'reducido') return;
+    var recorrido = pista.offsetHeight - window.innerHeight;
+    var p = recorrido > 0 ? Math.min(1, Math.max(0, (window.scrollY - pista.offsetTop) / recorrido)) : 0;
+    objetivo = 1 + p * (PELICULA.total - 1);
+    pedirCuadro();
+    raiz.setAttribute('data-tono', p >= PELICULA.tonoClaroDesde ? 'claro' : 'oscuro');
+    avanceEl.style.width = (p * 100).toFixed(2) + '%';
+    var nombre = PELICULA.capitulos[0][1];
+    PELICULA.capitulos.forEach(function (c) { if (p >= c[0]) nombre = c[1]; });
+    if (capEl.textContent !== nombre) capEl.textContent = nombre;
+    capas.forEach(function (c) {
+      var o = aparece(p, parseFloat(c.dataset.desde), parseFloat(c.dataset.hasta), c.dataset.entrada === '0' ? 0 : 1);
+      c.style.opacity = o.toFixed(3);
+      c.style.transform = 'translateY(' + ((1 - o) * 14).toFixed(1) + 'px)';
+      c.classList.toggle('visible', o > 0.01);
+      c.classList.toggle('activa', o > 0.6);
+    });
+  }
+  window.addEventListener('scroll', alScroll, { passive: true });
+  window.addEventListener('resize', function () { ajustar(); alScroll(); });
+
+  fijarMovimiento(preferencia ? preferencia === 'reducido' : !!(medio && medio.matches), false);
+  if (raiz.getAttribute('data-movimiento') === 'reducido') carga.classList.add('lista');
+})();
+</script>
