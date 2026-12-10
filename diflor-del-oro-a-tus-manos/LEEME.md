@@ -7,7 +7,7 @@ Corto de joyería y landing privada con película al scroll, para el anillo de c
 | Parte | Estado |
 |---|---|
 | Película | **Generada y ensamblada:** `entregables/diflor_del-oro-a-tus-manos_1920x1080_24fps.mp4` (1920×1080, 24 fps, 32.6 s, sin audio). |
-| Clips y fotogramas clave | `entregables/clips/` (los cinco clips tal como salieron y `clip4_con-anillo-real.mp4`) y `entregables/fotogramas-clave/`. |
+| Clips y fotogramas clave | `entregables/clips/` (los cinco clips usados y la primera versión descartada del clip 4) y `entregables/fotogramas-clave/`. |
 | Storyboard y prompts | `storyboard.md` y `prompts/prompts.json`; se usaron sin cambios. |
 | Referencias del anillo | `referencias-anillo/`. |
 | Marca Diflor | Logotipo oficial y paleta documentada: `marca/`. |
@@ -22,19 +22,20 @@ Nada se publicó en ningún dominio, no se activaron anuncios y no se cambió na
 | Imagen inicial · 2K · 16:9 | Seedream 5.5 | 1.5 |
 | Clips 1 a 4 · 1080p · 6 s (15 c/u) | MAGI-2 | 60 |
 | Clip 5 · 1080p · 8 s | MAGI-2 | 20 |
-| **Total cotizado y lanzado** | | **81.5** |
+| Repetición del clip 4 (aprobada) | MAGI-2 | 15 |
+| **Total usado** | | **96.5** |
 
-- Saldo antes de generar: 274.5 créditos. Una sola pasada, **sin repeticiones**: seis generaciones.
+- Saldo antes de generar: 274.5 créditos; después: 178.
 - Sonido y «enhance prompt» apagados en todos los clips.
 
 ## Qué se hizo con la joya
 
-- **Clip 4:** el modelo dibujó un anillo parecido pero distinto (aro más grueso y rosado, baguettes más grandes con engaste propio, tres piedras de pavé por lado, canasta diferente). Ver `entregables/fotogramas-clave/comparacion_clip4-generado_vs_foto-real.jpg`.
-- En lugar de regenerar, en el último medio segundo del clip 4 (anillo quieto sobre fondo marfil) se borró el anillo generado y se colocó el recorte de la **foto real de frente** (`referencias-anillo/recortes/78312ML_frente_recorte.png`) con `herramientas/sustituir_anillo_clip4.py`. El cambio va cubierto por un destello local sobre la piedra; no es una disolvencia de cuadro completo.
-- **Limitación visible:** desde que el anillo sale del metal hasta ese destello (unos 3.5 s, del segundo 20.6 al 24.1) se ve el anillo que dibujó el modelo, no el real.
+- **Clip 4, primera versión (descartada):** el modelo dibujó un anillo distinto (aro grueso y rosado, baguettes grandes, tres piedras de pavé por lado). Se guardó en `entregables/clips/clip4_primera-version_descartada.mp4`; comparación en `fotogramas-clave/comparacion_clip4-primera-version_vs_foto-real.jpg`.
+- **Clip 4, versión usada:** se repitió dando al modelo dos fotogramas: el inicial (último del clip 3) y, como final, un fotograma con el **recorte de la foto real de frente** compuesto sobre el fondo marfil (`04_fotograma-final-impuesto_anillo-real.png`, hecho con `herramientas/sustituir_anillo_clip4.py`). Es la única unión con fotograma final impuesto; se hizo para que la joya llegara a la forma real. Resultado: el anillo sale del metal ya con aro delgado, cuatro uñas, una baguette por lado e hilera de pavé, sin corte ni disolvencia. Ver `comparacion_clip4_vs_foto-real.jpg`.
+- En esa versión el anillo es una interpretación del modelo guiada por la foto, no la foto misma: mientras sale del metal se ve anaranjado por el calor y con una gota en la base del aro.
 - **Clip 5:** parte del fotograma con el anillo real. El modelo lo llevó a la mano conservando piedra redonda en cuatro uñas, baguette a lo largo del aro y una hilera de pavé. Diferencias frente a las fotos: el aro se ve algo más ancho, la baguette algo más grande y la hilera muestra unas siete piedras. Ver `comparacion_cierre_vs_fotos-reales.jpg`.
 - El logotipo del cierre es el archivo oficial, sobrepuesto en posproducción los últimos 3 s.
-- Uniones: cada clip empezó en el último fotograma exacto del anterior (sin fotograma final impuesto). Revisión en `uniones_pelicula-final.jpg`; el detector de cambios de escena no marcó ningún corte.
+- Uniones: cada clip empieza en el último fotograma exacto del anterior. Revisión en `uniones_pelicula-final.jpg`; el detector de cambios de escena no marcó ningún corte.
 - Los clips salen de MAGI-2 a 25 fps; el ensamblado los pasa a 24 fps.
 
 ## Producto verificado en Shopify
@@ -91,7 +92,7 @@ La foto principal es una vista en tres cuartos acostada; no sirve como frente ni
 ## Cómo se rehace
 
 1. Imagen inicial y clips 1 a 5 con los prompts de `storyboard.md`; después de cada clip, `herramientas/ultimo_fotograma.sh` y subir ese fotograma como `start_image` del siguiente.
-2. Clip 4: extraer sus fotogramas y correr `herramientas/sustituir_anillo_clip4.py`; el último fotograma resultante es el inicio del clip 5.
+2. Clip 4: se genera con `start_image` (último del clip 3) y `end_image` (`04_fotograma-final-impuesto_anillo-real.png`); ese mismo fotograma es el `start_image` del clip 5.
 3. `LOGO_POS="1340:50" herramientas/ensamblar.sh salida.mp4 clip1 … clip5 marca/Logotipo-Diflor_transparente-1600.png 3`.
 4. Cuadros de la landing y `herramientas/construir_preview.py`.
 
