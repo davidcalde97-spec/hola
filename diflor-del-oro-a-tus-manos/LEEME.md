@@ -81,7 +81,7 @@ La foto principal es una vista en tres cuartos acostada; no sirve como frente ni
 
 ## Landing (`landing/`)
 
-- `index.html`: página única en español. Capítulos «El origen», «La fusión», «El molde», «El detalle» y cierre con enlace a la variante talla 7. Progreso discreto abajo. Botón «Movimiento reducido» (y respeta la preferencia del sistema): cambia la película por cinco imágenes fijas.
+- `index.html`: página única en español. Capítulos «El origen», «La fusión», «El molde», «El detalle» y cierre con botón «Pide informes de este anillo» a `https://diflor.com/contacto/` (diflor.com no tiene ficha de este anillo; por indicación tuya no enlaza a Imperial Jewelry). Progreso discreto abajo. Botón «Movimiento reducido» (y respeta la preferencia del sistema): cambia la película por cinco imágenes fijas.
 - Carga progresiva: primero 1 de cada 16 cuadros y luego afina; en teléfono se queda en la mitad de los cuadros y con ahorro de datos en una cuarta parte.
 - En pantallas verticales el recorte sigue al anillo (tabla `foco` en la configuración `PELICULA` del HTML) y el texto del cierre baja a una hoja inferior.
 - `frames/`: 260 cuadros WebP 1280×720 (8.3 MB) de la película real, a 8 por segundo y sin el logotipo sobrepuesto (la página ya lo lleva). En escritorio el cierre va sobre una tarjeta marfil; en teléfono la escena sube para que el anillo quede sobre la hoja inferior.
